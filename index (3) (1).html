@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graphika Hub — Designs that Speaks Louder.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ═══════════════════════════════════════════
+     CSS VARIABLES & RESET
+  ═══════════════════════════════════════════ */
+  :root {
+    --turquoise: #00C2CB;
+    --purple: #7B2FBE;
+    --red: #E3000F;
+    --dark: #0D0D0D;
+    --white: #FFFFFF;
+    --muted-white: rgba(255,255,255,0.6);
+    --bebas: 'Bebas Neue', sans-serif;
+    --dm: 'DM Sans', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--dm); background: var(--white); color: var(--dark); overflow-x: hidden; }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+  ul { list-style: none; }
+
+  /* ═══════════════════════════════════════════
+     NAVBAR
+  ═══════════════════════════════════════════ */
+  #navbar {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+    padding: 1.1rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: transparent;
+    transition: background 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+  }
+  #navbar.scrolled {
+    background: var(--white);
+    box-shadow: 0 2px 24px rgba(0,0,0,0.08);
+    padding: 0.75rem 3rem;
+  }
+  #navbar.scrolled .nav-links a,
+  #navbar.scrolled .nav-links { color: var(--dark); }
+  #navbar .nav-logo img { height: 40px; object-fit: contain; }
+  .nav-links {
+    display: flex; align-items: center; gap: 2rem;
+    color: var(--white); font-family: var(--dm); font-size: 0.9rem; font-weight: 500;
+  }
+  .nav-links a {
+    color: inherit; position: relative; padding-bottom: 3px;
+    transition: color 0.2s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px; background: var(--turquoise);
+    transition: width 0.3s ease;
+  }
+  .nav-links a.active::after,
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a.active { color: var(--turquoise); }
+  #navbar.scrolled .nav-links a.active { color: var(--turquoise); }
+  .nav-quote {
+    background: var(--turquoise); color: var(--dark) !important;
+    padding: 0.55rem 1.4rem; border-radius: 50px;
+    font-weight: 700; font-size: 0.85rem;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+  }
+  .nav-quote::after { display: none !important; }
+  .nav-quote:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,194,203,0.35); }
+  /* Hamburger */
+  #hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; background: none; border: none; padding: 4px; z-index: 1100;
+  }
+  #hamburger span {
+    display: block; width: 26px; height: 2px;
+    background: var(--white); border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+  #navbar.scrolled #hamburger span { background: var(--dark); }
+  #hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); background: var(--white); }
+  #hamburger.open span:nth-child(2) { opacity: 0; }
+  #hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); background: var(--white); }
+  /* Mobile menu */
+  #mobile-menu {
+    display: none; position: fixed; inset: 0; background: var(--dark);
+    z-index: 1050; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2.5rem;
+  }
+  #mobile-menu.open { display: flex; }
+  #mobile-menu a {
+    font-family: var(--bebas); font-size: clamp(2rem, 8vw, 3rem);
+    color: var(--white); letter-spacing: 2px;
+    transition: color 0.2s;
+  }
+  #mobile-menu a:hover { color: var(--turquoise); }
+  #mobile-menu .mob-quote {
+    background: var(--turquoise); color: var(--dark);
+    padding: 0.7rem 2rem; border-radius: 50px; font-size: 1.4rem;
+  }
+
+  /* ═══════════════════════════════════════════
+     HERO
+  ═══════════════════════════════════════════ */
+  #home {
+    min-height: 100vh; background: var(--dark);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; padding: 0 clamp(1.5rem, 6vw, 8rem);
+  }
+  .hero-blob {
+    position: absolute; border-radius: 50%;
+    filter: blur(120px); opacity: 0.28; pointer-events: none;
+  }
+  .blob-purple { width: 600px; height: 600px; background: var(--purple); top: -120px; right: -100px; }
+  .blob-turquoise { width: 500px; height: 500px; background: var(--turquoise); bottom: -80px; left: -80px; }
+  .blob-red { width: 350px; height: 350px; background: var(--red); top: 40%; left: 35%; }
+  .hero-dots {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 760px; }
+  .hero-pill {
+    display: inline-block;
+    border: 1.5px solid var(--turquoise); color: var(--turquoise);
+    padding: 0.35rem 1rem; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s ease both; animation-delay: 0s;
+  }
+  .hero-h1 { line-height: 0.95; margin-bottom: 1.5rem; }
+  .hero-h1 .line1 {
+    display: block; font-family: var(--bebas);
+    font-size: clamp(80px, 12vw, 130px); color: var(--white); letter-spacing: 2px;
+    animation: fadeUp 0.7s ease both; animation-delay: 0.1s;
+  }
+  .hero-h1 .line2 {
+    display: block; font-family: var(--bebas);
+    font-size: clamp(50px, 7vw, 80px); color: var(--turquoise); letter-spacing: 2px;
+    animation: fadeUp 0.7s ease both; animation-delay: 0.2s;
+  }
+  .hero-h1 .line3 {
+    display: block; font-family: var(--bebas);
+    font-size: clamp(80px, 12vw, 130px); color: var(--red); letter-spacing: 2px;
+    animation: fadeUp 0.7s ease both; animation-delay: 0.3s;
+  }
+  .hero-sub {
+    color: var(--muted-white); max-width: 480px; font-size: 1.05rem; line-height: 1.7;
+    margin-bottom: 2.2rem;
+    animation: fadeUp 0.7s ease both; animation-delay: 0.35s;
+  }
+  .hero-btns {
+    display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem;
+    animation: fadeUp 0.7s ease both; animation-delay: 0.4s;
+  }
+  .btn-filled {
+    background: var(--turquoise); color: var(--dark);
+    padding: 0.85rem 2.2rem; border-radius: 50px;
+    font-weight: 700; font-size: 0.95rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-filled:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,194,203,0.35); }
+  .btn-ghost {
+    border: 2px solid var(--white); color: var(--white);
+    padding: 0.85rem 2.2rem; border-radius: 50px;
+    font-weight: 700; font-size: 0.95rem;
+    transition: transform 0.2s, background 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { background: var(--white); color: var(--dark); transform: translateY(-3px); }
+  .hero-stats {
+    display: flex; flex-wrap: wrap; gap: 0;
+    animation: fadeUp 0.7s ease both; animation-delay: 0.5s;
+  }
+  .stat-item {
+    padding-right: 2.5rem; margin-right: 2.5rem;
+    border-right: 1px solid rgba(255,255,255,0.18);
+  }
+  .stat-item:last-child { border-right: none; margin-right: 0; }
+  .stat-num { font-family: var(--bebas); font-size: 2.2rem; color: var(--turquoise); line-height: 1; }
+  .stat-lbl { font-size: 0.78rem; color: var(--muted-white); font-weight: 500; margin-top: 2px; }
+  /* Scroll indicator */
+  .scroll-indicator {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem; z-index: 2;
+  }
+  .scroll-box {
+    width: 28px; height: 44px; border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 14px; display: flex; justify-content: center; padding-top: 6px;
+  }
+  .scroll-dot {
+    width: 5px; height: 5px; background: var(--white); border-radius: 50%;
+    animation: scrollBounce 1.8s ease infinite;
+  }
+  .scroll-lbl { color: var(--muted-white); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; }
+
+  /* ═══════════════════════════════════════════
+     KEYFRAMES
+  ═══════════════════════════════════════════ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollBounce {
+    0%, 100% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(14px); opacity: 0.3; }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes dotPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.5; }
+  }
+  @keyframes notifPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+  }
+  @keyframes bounceDot {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes chipCycle {
+    0% { background: var(--turquoise); }
+    33% { background: var(--purple); }
+    66% { background: var(--red); }
+    100% { background: var(--turquoise); }
+  }
+  @keyframes rotateSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes labelFade {
+    0% { opacity: 0; transform: translateY(4px); }
+    15% { opacity: 1; transform: translateY(0); }
+    85% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-4px); }
+  }
+
+  /* ═══════════════════════════════════════════
+     SECTION GENERIC
+  ═══════════════════════════════════════════ */
+  section { position: relative; }
+  .section-tag {
+    display: inline-block; font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.8rem;
+    color: var(--turquoise);
+  }
+  .section-heading {
+    font-family: var(--bebas); font-size: clamp(2.8rem, 5vw, 4rem);
+    line-height: 1; letter-spacing: 1px;
+  }
+
+  /* ═══════════════════════════════════════════
+     SERVICES
+  ═══════════════════════════════════════════ */
+  #services {
+    padding: 6rem clamp(1.5rem, 6vw, 8rem); background: var(--white);
+  }
+  .services-header { text-align: center; margin-bottom: 3.5rem; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem;
+  }
+  .service-card {
+    background: var(--white); border: 1px solid #eee; border-radius: 12px;
+    padding: 2rem; position: relative; overflow: hidden;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    opacity: 0; transform: translateY(28px);
+  }
+  .service-card.visible { animation: fadeInUp 0.6s ease both; }
+  .service-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 4px; border-radius: 12px 12px 0 0;
+  }
+  .service-card.t-turquoise::before { background: var(--turquoise); }
+  .service-card.t-purple::before { background: var(--purple); }
+  .service-card.t-red::before { background: var(--red); }
+  .svc-icon { font-size: 2rem; margin-bottom: 1.2rem; line-height: 1; }
+  .svc-title { font-family: var(--bebas); font-size: 1.6rem; letter-spacing: 1px; margin-bottom: 0.6rem; }
+  .svc-desc { font-size: 0.9rem; color: #555; line-height: 1.6; margin-bottom: 1.2rem; }
+  .svc-link { color: var(--turquoise); font-size: 0.88rem; font-weight: 600; transition: gap 0.2s; }
+  .svc-link:hover { letter-spacing: 0.5px; }
+
+  /* ═══════════════════════════════════════════
+     EDITORIAL PANELS
+  ═══════════════════════════════════════════ */
+  .editorial-panel {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 85vh;
+  }
+  .editorial-panel .ep-img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .ep-img-wrap { overflow: hidden; }
+  .ep-text {
+    padding: clamp(3rem, 5vw, 5rem) clamp(2rem, 5vw, 5rem);
+    display: flex; flex-direction: column; justify-content: center; gap: 1.5rem;
+  }
+  .ep-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; }
+  .ep-h2 { font-family: var(--bebas); font-size: clamp(2.4rem, 4vw, 3.8rem); line-height: 1.05; letter-spacing: 1px; }
+  .ep-p { font-size: 0.97rem; line-height: 1.75; max-width: 440px; }
+  /* Panel A */
+  .panel-a { background: var(--dark); }
+  .panel-a .ep-label { color: var(--turquoise); }
+  .panel-a .ep-h2 { color: var(--white); }
+  .panel-a .ep-p { color: var(--muted-white); }
+  /* Panel B */
+  .panel-b { background: var(--white); }
+  .panel-b .ep-label { color: var(--purple); }
+  .panel-b .ep-h2 { color: var(--dark); }
+  .panel-b .ep-p { color: #555; }
+  .panel-b .btn-dark { background: var(--dark); color: var(--white); padding: 0.85rem 2.2rem; border-radius: 50px; font-weight: 700; font-size: 0.95rem; transition: transform 0.2s; display: inline-block; }
+  .panel-b .btn-dark:hover { transform: translateY(-3px); }
+  /* Panel C */
+  .panel-c { background: var(--purple); }
+  .panel-c .ep-label { color: rgba(255,255,255,0.6); }
+  .panel-c .ep-h2 { color: var(--white); }
+  .panel-c .ep-p { color: rgba(255,255,255,0.75); }
+  .panel-c .btn-outline-white {
+    border: 2px solid var(--white); color: var(--white);
+    padding: 0.85rem 2.2rem; border-radius: 50px; font-weight: 700;
+    font-size: 0.95rem; display: inline-block;
+    transition: background 0.2s, color 0.2s;
+  }
+  .panel-c .btn-outline-white:hover { background: var(--white); color: var(--purple); }
+
+  /* ═══════════════════════════════════════════
+     PORTFOLIO
+  ═══════════════════════════════════════════ */
+  #portfolio { padding: 6rem clamp(1.5rem, 6vw, 8rem); background: var(--dark); }
+  .portfolio-header { text-align: center; margin-bottom: 2.5rem; }
+  .portfolio-header .section-tag { color: var(--turquoise); }
+  .portfolio-header .section-heading { color: var(--white); }
+  .filter-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 2.5rem; }
+  .filter-btn {
+    padding: 0.5rem 1.4rem; border-radius: 50px; border: 1.5px solid var(--white);
+    color: var(--white); background: transparent;
+    font-family: var(--dm); font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: all 0.25s;
+  }
+  .filter-btn.active, .filter-btn:hover { background: var(--turquoise); border-color: var(--turquoise); color: var(--dark); }
+  .portfolio-grid { columns: 3; column-gap: 1rem; }
+  .portfolio-item {
+    position: relative; overflow: hidden; border-radius: 10px;
+    cursor: pointer; margin-bottom: 1rem; break-inside: avoid;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .portfolio-item img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+  .portfolio-item .overlay {
+    position: absolute; inset: 0; background: rgba(0,0,0,0.55);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .portfolio-item:hover .overlay { opacity: 1; }
+  .portfolio-item .overlay span { color: var(--white); font-weight: 700; font-size: 1.05rem; font-family: var(--bebas); letter-spacing: 2px; }
+  .portfolio-item.hidden { opacity: 0; pointer-events: none; transform: scale(0.96); }
+  /* Lightbox */
+  #lightbox {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.92); z-index: 9999;
+    align-items: center; justify-content: center; flex-direction: column;
+  }
+  #lb-close {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    color: var(--white); font-size: 2rem; background: none; border: none; cursor: pointer;
+  }
+  #lb-img { max-width: 85vw; max-height: 80vh; border-radius: 8px; object-fit: contain; }
+  #lb-caption { color: rgba(255,255,255,0.7); margin-top: 1rem; font-size: 0.95rem; }
+
+  /* ═══════════════════════════════════════════
+     ABOUT
+  ═══════════════════════════════════════════ */
+  #about { padding: 6rem clamp(1.5rem, 6vw, 8rem); background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .about-img-wrap { position: relative; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+  .about-img-wrap img { width: 100%; height: 500px; object-fit: cover; display: block; }
+  .about-badge {
+    position: absolute; bottom: 1.5rem; right: 1.5rem;
+    background: var(--turquoise); color: var(--dark);
+    border-radius: 50px; padding: 0.5rem 1.2rem;
+    font-family: var(--bebas); font-size: 1.1rem; letter-spacing: 2px;
+  }
+  .about-text .section-tag { color: var(--turquoise); }
+  .about-text .section-heading { margin-bottom: 1.2rem; }
+  .about-text p { color: #555; line-height: 1.75; margin-bottom: 1rem; font-size: 0.97rem; }
+  .pillar { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.2rem; }
+  .pillar-icon { width: 42px; height: 42px; min-width: 42px; background: var(--turquoise); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+  .pillar-body { }
+  .pillar-title { font-weight: 700; margin-bottom: 0.2rem; font-size: 0.95rem; }
+  .pillar-text { color: #666; font-size: 0.87rem; line-height: 1.5; }
+
+  /* ═══════════════════════════════════════════
+     TESTIMONIALS
+  ═══════════════════════════════════════════ */
+  #testimonials { padding: 6rem clamp(1.5rem, 6vw, 8rem); background: #F0EFEA; }
+  .test-header { text-align: center; margin-bottom: 3rem; }
+  .test-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+  .test-card {
+    background: var(--white); border-radius: 16px; padding: 2rem;
+    border: 1px solid #eee; position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .test-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(0,0,0,0.1); }
+  .test-quote { font-size: 5rem; line-height: 1; color: var(--turquoise); opacity: 0.2; font-family: Georgia, serif; margin-bottom: -1rem; }
+  .test-text { color: #555; font-size: 0.92rem; line-height: 1.7; margin-bottom: 1.5rem; }
+  .test-footer { display: flex; align-items: center; gap: 0.8rem; }
+  .test-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white); font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
+  }
+  .test-name { font-weight: 700; font-size: 0.88rem; line-height: 1.2; }
+  .test-role { color: #888; font-size: 0.78rem; }
+  .test-stars { color: #FFBA00; font-size: 0.85rem; margin-top: 2px; }
+
+  /* ═══════════════════════════════════════════
+     CONTACT
+  ═══════════════════════════════════════════ */
+  #contact { padding: 6rem clamp(1.5rem, 6vw, 8rem); background: var(--white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-info .section-heading { margin-bottom: 1rem; }
+  .contact-info p { color: #555; margin-bottom: 1.5rem; line-height: 1.7; }
+  .contact-list { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2rem; }
+  .contact-list li { font-size: 0.95rem; color: #333; }
+  .contact-list a { color: var(--dark); transition: color 0.2s; }
+  .contact-list a:hover { color: var(--turquoise); }
+  .social-btns { display: flex; gap: 0.75rem; }
+  .social-btn {
+    width: 44px; height: 44px; border-radius: 50%; border: 1px solid #ddd;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: var(--dark); transition: all 0.2s; cursor: pointer;
+  }
+  .social-btn:hover { border-color: var(--turquoise); color: var(--turquoise); transform: translateY(-3px); }
+  .social-btn.wa:hover { border-color: #25D366; color: #25D366; }
+  /* Contact Form */
+  .contact-form-wrap { }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label { font-size: 0.85rem; font-weight: 600; color: #333; }
+  .form-group input, .form-group select, .form-group textarea {
+    padding: 0.8rem 1rem; border: 1.5px solid #ddd; border-radius: 8px;
+    font-family: var(--dm); font-size: 0.92rem; color: var(--dark);
+    outline: none; transition: border-color 0.2s;
+    background: var(--white);
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--turquoise); }
+  .form-group input.error, .form-group textarea.error { border-color: var(--red); }
+  .err { color: var(--red); font-size: 0.78rem; min-height: 1em; }
+  #contact-form button[type="submit"] {
+    grid-column: 1 / -1; margin-top: 0.5rem;
+    padding: 1rem 2.5rem; background: var(--turquoise); color: var(--dark);
+    font-family: var(--dm); font-weight: 700; font-size: 1rem;
+    border: none; border-radius: 50px; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s; width: 100%;
+  }
+  #contact-form button[type="submit"]:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,194,203,0.35); }
+  #form-success {
+    background: #e8f8f0; color: #1a7a45; padding: 1.2rem;
+    border-radius: 10px; text-align: center; font-weight: 600;
+    border: 1px solid #a8e6c1;
+  }
+  #contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  #contact-form .form-group { }
+
+  /* ═══════════════════════════════════════════
+     CTA BANNER
+  ═══════════════════════════════════════════ */
+  .cta-banner {
+    padding: 6rem 2rem; background: var(--dark);
+    text-align: center;
+  }
+  .cta-banner h2 { font-family: var(--bebas); font-size: clamp(2.5rem, 6vw, 4rem); color: var(--white); margin-bottom: 0.8rem; letter-spacing: 2px; }
+  .cta-banner p { color: var(--muted-white); margin-bottom: 2.2rem; font-size: 1.05rem; }
+  .cta-btns { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+  .btn-wa { background: #25D366; color: var(--white); padding: 0.85rem 2.2rem; border-radius: 50px; font-weight: 700; font-size: 0.95rem; transition: transform 0.2s; display: inline-block; }
+  .btn-wa:hover { transform: translateY(-3px); }
+
+  /* ═══════════════════════════════════════════
+     FOOTER
+  ═══════════════════════════════════════════ */
+  #footer { background: var(--dark); color: rgba(255,255,255,0.55); padding: 4rem clamp(1.5rem, 6vw, 8rem) 2rem; }
+  .footer-top { display: grid; grid-template-columns: 1fr repeat(4, auto); gap: 3rem; align-items: start; margin-bottom: 3rem; }
+  .footer-logo img { height: 36px; object-fit: contain; margin-bottom: 0.8rem; }
+  .footer-logo p { font-size: 0.85rem; line-height: 1.6; max-width: 220px; }
+  .footer-col h4 { color: var(--white); font-family: var(--bebas); letter-spacing: 2px; font-size: 1.1rem; margin-bottom: 1.2rem; }
+  .footer-col ul { display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul li a { font-size: 0.85rem; color: rgba(255,255,255,0.55); transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--turquoise); }
+  .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,0.08); margin-bottom: 1.5rem; }
+  .footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .footer-copy { font-size: 0.82rem; }
+  .footer-socials { display: flex; gap: 0.75rem; }
+  .footer-social-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.55); font-size: 0.85rem; transition: all 0.2s;
+  }
+  .footer-social-btn:hover { border-color: var(--turquoise); color: var(--turquoise); }
+
+  /* ═══════════════════════════════════════════
+     FLOATING BUTTONS
+  ═══════════════════════════════════════════ */
+  .float-group {
+    position: fixed; bottom: 1.75rem; right: 1.75rem; z-index: 999;
+    display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+    transition: opacity 0.3s, pointer-events 0.3s;
+  }
+  .float-group.hidden { opacity: 0; pointer-events: none; }
+  /* Back to top */
+  #back-top {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--purple); color: var(--white);
+    border: none; cursor: pointer; font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s, background 0.2s;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  #back-top.show { opacity: 1; pointer-events: auto; }
+  #back-top:hover { transform: translateY(-3px); background: var(--turquoise); }
+  /* WhatsApp float */
+  #wa-float {
+    position: relative; width: 56px; height: 56px; border-radius: 50%;
+    background: #25D366; color: var(--white); border: none; cursor: pointer;
+    font-size: 1.5rem; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+    text-decoration: none;
+  }
+  #wa-float:hover .wa-tooltip { opacity: 1; transform: translateX(-8px); }
+  .wa-tooltip {
+    position: absolute; right: calc(100% + 14px); top: 50%; transform: translateY(-50%) translateX(4px);
+    background: var(--dark); color: var(--white); white-space: nowrap;
+    font-size: 0.78rem; font-weight: 600; padding: 0.4rem 0.9rem; border-radius: 6px;
+    opacity: 0; transition: opacity 0.25s, transform 0.25s; pointer-events: none;
+  }
+
+  /* ═══════════════════════════════════════════
+     CHATBOT
+  ═══════════════════════════════════════════ */
+  #chat-btn {
+    position: fixed; bottom: 1.75rem; left: 1.75rem; z-index: 999;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--dark); border: 1.5px solid rgba(255,255,255,0.1);
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+  #chat-btn:hover .chat-tooltip { opacity: 1; transform: translateX(8px); }
+  .chat-tooltip {
+    position: absolute; left: calc(100% + 14px); top: 50%; transform: translateY(-50%) translateX(-4px);
+    background: var(--dark); color: var(--white); white-space: nowrap;
+    font-size: 0.78rem; font-weight: 600; padding: 0.4rem 0.9rem; border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.1);
+    opacity: 0; transition: opacity 0.25s, transform 0.25s; pointer-events: none;
+  }
+  .chat-notif {
+    position: absolute; top: 4px; right: 4px;
+    width: 11px; height: 11px; background: var(--red); border-radius: 50%;
+    border: 2px solid var(--dark);
+    animation: notifPulse 1.5s ease infinite;
+  }
+  .chat-notif.gone { display: none; }
+  /* AI squares */
+  .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .ai-sq {
+    width: 10px; height: 10px; border-radius: 2px;
+    animation: chipCycle 3s ease infinite;
+  }
+  .ai-sq:nth-child(1) { animation-delay: 0s; }
+  .ai-sq:nth-child(2) { animation-delay: 0.3s; }
+  .ai-sq:nth-child(3) { animation-delay: 0.6s; }
+  .ai-sq:nth-child(4) { animation-delay: 0.9s; }
+  /* Chat Panel */
+  #chat-panel {
+    position: fixed; bottom: 0; left: 1.75rem; z-index: 998;
+    width: 370px; height: 560px;
+    background: #141414; border-radius: 20px 20px 0 0;
+    box-shadow: 0 -4px 60px rgba(0,194,203,0.08), 0 0 0 1px rgba(255,255,255,0.06);
+    display: flex; flex-direction: column;
+    transform: translateY(110%); transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    overflow: hidden;
+  }
+  #chat-panel.open { transform: translateY(0); }
+  /* Chat header */
+  .chat-header {
+    background: var(--dark); padding: 1rem 1.2rem;
+    border-radius: 20px 20px 0 0;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .chat-hd-left { display: flex; align-items: center; gap: 0.75rem; }
+  .chat-hd-left img { height: 28px; object-fit: contain; }
+  .chat-hd-title { color: var(--white); font-weight: 700; font-size: 0.88rem; line-height: 1.1; }
+  .chat-hd-role {
+    font-size: 0.72rem; color: var(--turquoise); font-weight: 500;
+    height: 1.2em; overflow: hidden; position: relative;
+  }
+  .chat-hd-role span { display: block; animation: labelFade 3s ease infinite; }
+  .chat-online-dot {
+    width: 8px; height: 8px; background: #2ECC71; border-radius: 50%;
+    animation: dotPulse 2s ease infinite; margin-left: 4px;
+  }
+  .chat-hd-right { display: flex; gap: 0.5rem; }
+  .chat-icon-btn {
+    width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.06);
+    border: none; color: rgba(255,255,255,0.6); cursor: pointer; font-size: 0.85rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, color 0.2s;
+  }
+  .chat-icon-btn:hover { background: rgba(255,255,255,0.12); color: var(--white); }
+  /* Chat body */
+  .chat-body {
+    flex: 1; overflow-y: auto; padding: 1rem;
+    display: flex; flex-direction: column; gap: 0.75rem;
+    scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.1) transparent;
+  }
+  .chat-body::-webkit-scrollbar { width: 4px; }
+  .chat-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+  /* Messages */
+  .msg-row { display: flex; gap: 0.6rem; align-items: flex-end; }
+  .msg-row.user { flex-direction: row-reverse; }
+  .bot-avatar {
+    width: 28px; height: 28px; border-radius: 50%; background: var(--turquoise);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white); font-weight: 700; font-size: 0.75rem; flex-shrink: 0;
+  }
+  .msg-bubble {
+    max-width: 80%; padding: 0.65rem 0.9rem; border-radius: 0 12px 12px 12px;
+    background: #1E1E1E; color: var(--white); font-size: 0.83rem; line-height: 1.6;
+    white-space: pre-line; word-break: break-word;
+  }
+  .msg-row.user .msg-bubble {
+    background: var(--turquoise); color: var(--dark);
+    border-radius: 12px 0 12px 12px;
+  }
+  .msg-time { font-size: 0.65rem; color: rgba(255,255,255,0.3); margin-top: 3px; text-align: right; }
+  .msg-row.user .msg-time { text-align: right; color: rgba(0,0,0,0.3); }
+  /* Typing */
+  .typing-bubble {
+    background: #1E1E1E; padding: 0.65rem 1rem; border-radius: 0 12px 12px 12px;
+    display: flex; gap: 5px; align-items: center;
+  }
+  .typing-dot {
+    width: 7px; height: 7px; background: rgba(255,255,255,0.45); border-radius: 50%;
+    animation: bounceDot 1s ease infinite;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+  /* Quick chips */
+  .quick-chips {
+    padding: 0.5rem 1rem;
+    overflow-x: auto; display: flex; gap: 0.5rem; flex-shrink: 0;
+    scrollbar-width: none;
+  }
+  .quick-chips::-webkit-scrollbar { display: none; }
+  .chip {
+    white-space: nowrap; padding: 0.35rem 0.9rem; border-radius: 50px;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.8); font-size: 0.75rem; cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .chip:hover { background: rgba(0,194,203,0.2); border-color: var(--turquoise); color: var(--turquoise); }
+  /* Input bar */
+  .chat-input-bar {
+    padding: 0.75rem 1rem; border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex; gap: 0.6rem; align-items: center; flex-shrink: 0;
+  }
+  .chat-input-bar input {
+    flex: 1; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px; padding: 0.6rem 1rem; color: var(--white);
+    font-family: var(--dm); font-size: 0.82rem; outline: none;
+    transition: border-color 0.2s;
+  }
+  .chat-input-bar input::placeholder { color: rgba(255,255,255,0.3); }
+  .chat-input-bar input:focus { border-color: var(--turquoise); }
+  .chat-send-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--turquoise); border: none; cursor: pointer;
+    color: var(--dark); font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s;
+  }
+  .chat-send-btn:hover { transform: scale(1.1); }
+
+  /* ═══════════════════════════════════════════
+     RESPONSIVE
+  ═══════════════════════════════════════════ */
+  @media (max-width: 1024px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .portfolio-grid { columns: 2; }
+  }
+  @media (max-width: 768px) {
+    #navbar { padding: 1rem 1.5rem; }
+    #navbar.scrolled { padding: 0.7rem 1.5rem; }
+    .nav-links { display: none; }
+    #hamburger { display: flex; }
+    #home { padding: 0 1.5rem; padding-top: 5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .editorial-panel { grid-template-columns: 1fr; }
+    .ep-img-wrap { height: 300px; }
+    .panel-b > .ep-img-wrap { order: -1; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    #contact-form { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .portfolio-grid { columns: 1; }
+    #chat-panel { width: 100%; left: 0; border-radius: 20px 20px 0 0; height: 70vh; }
+    #chat-btn { bottom: 1rem; left: 1rem; }
+    .float-group { bottom: 1rem; right: 1rem; }
+    .hero-btns { flex-direction: column; }
+    .hero-stats { gap: 1rem; }
+  }
+  @media (max-width: 480px) {
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo"><img src="logo.png" alt="Graphika Hub"></a>
+  <div class="nav-links">
+    <a href="#home" class="active">Home</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#about">About</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+    <a href="https://wa.me/254718722952?text=Hello%20Graphikahub" target="_blank" class="nav-quote">Get a Quote</a>
+  </div>
+  <button id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div id="mobile-menu">
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#portfolio" onclick="closeMobile()">Portfolio</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#testimonials" onclick="closeMobile()">Testimonials</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="https://wa.me/254718722952?text=Hello%20Graphikahub" target="_blank" class="mob-quote">Get a Quote</a>
+</div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="home">
+  <div class="hero-blob blob-purple"></div>
+  <div class="hero-blob blob-turquoise"></div>
+  <div class="hero-blob blob-red"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-content">
+    <div class="hero-pill">Creative Studio · Nairobi</div>
+    <h1 class="hero-h1">
+      <span class="line1">DESIGNS</span>
+      <span class="line2">THAT SPEAKS</span>
+      <span class="line3">LOUDER.</span>
+    </h1>
+    <p class="hero-sub">We craft bold, intentional visuals that don't just look great — they move people, build brands, and drive real results. Nairobi's most creative design studio.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-filled">Explore Services</a>
+      <a href="https://wa.me/254718722952?text=Hello%20Graphikahub" target="_blank" class="btn-ghost">Start a Project</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">200+</div><div class="stat-lbl">Projects</div></div>
+      <div class="stat-item"><div class="stat-num">80+</div><div class="stat-lbl">Clients</div></div>
+      <div class="stat-item"><div class="stat-num">5★</div><div class="stat-lbl">Rated</div></div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-box"><div class="scroll-dot"></div></div>
+    <span class="scroll-lbl">Scroll</span>
+  </div>
+</section>
+
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<section id="services">
+  <div class="services-header">
+    <div class="section-tag">What We Do</div>
+    <h2 class="section-heading">Our Services</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card t-turquoise">
+      <div class="svc-icon">✦</div>
+      <div class="svc-title">Branding</div>
+      <p class="svc-desc">Full brand identity systems — logos, guidelines, color palettes, and typography that make your business unforgettable.</p>
+      <a href="https://wa.me/254718722952?text=Hello%20Graphikahub%20I%20need%20Branding" target="_blank" class="svc-link">Inquire →</a>
+    </div>
+    <div class="service-card t-purple">
+      <div class="svc-icon">◈</div>
+      <div class="svc-title">Posters</div>
+      <p class="svc-desc">Eye-catching event, promotional, and product launch posters designed to stop the scroll and command attention.</p>
+      <a href="https://wa.me/254718722952?text=Hello%20Graphikahub%20I%20need%20Posters" target="_blank" class="svc-link">Inquire →</a>
+    </div>
+    <div class="service-card t-red">
+      <div class="svc-icon">◉</div>
+      <div class="svc-title">Campaign Visuals</div>
+      <p class="svc-desc">End-to-end print and digital campaign creation that tells your story consistently across every touchpoint.</p>
+      <a href="https://wa.me/254718722952?text=Hello%20Graphikahub%20I%20need%20Campaign%20Visuals" target="_blank" class="svc-link">Inquire →</a>
+    </div>
+    <div class="service-card t-turquoise">
+      <div class="svc-icon">⊕</div>
+      <div class="svc-title">Digital Marketing</div>
+      <p class="svc-desc">Social media posts, ad creatives, story templates, and banners that drive engagement and convert audiences.</p>
+      <a href="https://wa.me/254718722952?text=Hello%20Graphikahub%20I%20need%20Digital%20Marketing" target="_blank" class="svc-link">Inquire →</a>
+    </div>
+    <div class="service-card t-purple">
+      <div class="svc-icon">▣</div>
+      <div class="svc-title">Business Cards</div>
+      <p class="svc-desc">Premium, print-ready business card layouts that leave a lasting impression and spark conversations.</p>
+      <a href="https://wa.me/254718722952?text=Hello%20Graphikahub%20I%20need%20Business%20Cards" target="_blank" class="svc-link">Inquire →</a>
+    </div>
+    <div class="service-card t-red">
+      <div class="svc-icon">❑</div>
+      <div class="svc-title">Brochures</div>
+      <p class="svc-desc">Bi-fold, tri-fold, and multi-page brochures and catalogues that communicate your value with clarity and style.</p>
+      <a href="https://wa.me/254718722952?text=Hello%20Graphikahub%20I%20need%20Brochures" target="_blank" class="svc-link">Inquire →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ EDITORIAL PANELS ═══════════════ -->
+<div class="editorial-panel panel-a">
+  <div class="ep-img-wrap"><img src="about.jpg" alt="Bold Branding" class="ep-img"></div>
+  <div class="ep-text">
+    <span class="ep-label">Bold Branding</span>
+    <h2 class="ep-h2">We Build Brands That Last.</h2>
+    <p class="ep-p">Great brands aren't born — they're crafted with intention, strategy, and a deep understanding of what makes people pay attention. That's exactly what we do at Graphika Hub.</p>
+    <a href="#services" class="btn-filled" style="width:fit-content;">View Services</a>
+  </div>
+</div>
+<div class="editorial-panel panel-b">
+  <div class="ep-text">
+    <span class="ep-label">Stunning Campaigns</span>
+    <h2 class="ep-h2">Visuals That Drive Results.</h2>
+    <p class="ep-p">Every campaign we create is built on a foundation of research, creativity, and sharp execution. We don't just make it look good — we make it work hard for your business.</p>
+    <a href="#portfolio" class="btn-dark" style="width:fit-content;">See Our Work</a>
+  </div>
+  <div class="ep-img-wrap"><img src="profile.jpg" alt="Stunning Campaigns" class="ep-img"></div>
+</div>
+<div class="editorial-panel panel-c">
+  <div class="ep-img-wrap"><img src="design1.jpg" alt="Digital Content" class="ep-img"></div>
+  <div class="ep-text">
+    <span class="ep-label">Digital Presence</span>
+    <h2 class="ep-h2">Digital Content That Converts.</h2>
+    <p class="ep-p">Your digital presence is your first impression. We create scroll-stopping content that builds your online brand, grows your audience, and turns followers into customers.</p>
+    <a href="#contact" class="btn-outline-white" style="width:fit-content;">Get Started</a>
+  </div>
+</div>
+
+<!-- ═══════════════ PORTFOLIO ═══════════════ -->
+<section id="portfolio">
+  <div class="portfolio-header">
+    <div class="section-tag">Our Work</div>
+    <h2 class="section-heading">Portfolio</h2>
+  </div>
+  <div class="filter-btns">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="branding">Branding</button>
+    <button class="filter-btn" data-filter="poster">Posters</button>
+    <button class="filter-btn" data-filter="digital">Digital</button>
+  </div>
+  <div class="portfolio-grid" id="portfolio-grid">
+    <div class="portfolio-item" data-category="branding">
+      <img src="design1.jpg" alt="Branding project 1">
+      <div class="overlay"><span>Brand Identity</span></div>
+    </div>
+    <div class="portfolio-item" data-category="poster">
+      <img src="design2.jpg" alt="Poster design 2">
+      <div class="overlay"><span>Event Poster</span></div>
+    </div>
+    <div class="portfolio-item" data-category="digital">
+      <img src="design3.jpg" alt="Digital campaign 3">
+      <div class="overlay"><span>Social Campaign</span></div>
+    </div>
+    <div class="portfolio-item" data-category="branding">
+      <img src="design4.jpg" alt="Branding project 4">
+      <div class="overlay"><span>Logo & Stationery</span></div>
+    </div>
+    <div class="portfolio-item" data-category="poster">
+      <img src="design5.jpg" alt="Poster design 5">
+      <div class="overlay"><span>Product Launch</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <button id="lb-close">✕</button>
+  <img id="lb-img" src="" alt="">
+  <p id="lb-caption"></p>
+</div>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img-wrap">
+      <img src="about.jpg" alt="About Graphika Hub">
+      <div class="about-badge">EST. 2020</div>
+    </div>
+    <div class="about-text">
+      <div class="section-tag">Who We Are</div>
+      <h2 class="section-heading">Passion Meets Precision.</h2>
+      <p>Graphika Hub is a bold, results-obsessed graphic design studio born in Nairobi, Kenya — with a vision that stretches far beyond the continent. We were built on a single belief: that great design is the most powerful language a business can speak.</p>
+      <p>We fuse raw artistic creativity with sharp strategic thinking to produce designs that don't just look good — they perform. From startups to established brands, we treat every project like it's our own.</p>
+      <div class="pillar">
+        <div class="pillar-icon">🎯</div>
+        <div class="pillar-body">
+          <div class="pillar-title">Our Mission</div>
+          <div class="pillar-text">To create bold, strategic designs that elevate African businesses to world-class standards and drive real, measurable impact.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🌍</div>
+        <div class="pillar-body">
+          <div class="pillar-title">Our Vision</div>
+          <div class="pillar-text">To become East Africa's most trusted creative studio — where every brand that works with us becomes undeniably unforgettable.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">⭐</div>
+        <div class="pillar-body">
+          <div class="pillar-title">Our Values</div>
+          <div class="pillar-text">Boldness, precision, excellence, and genuine care for every client's success. We never deliver average — only extraordinary.</div>
+        </div>
+      </div>
+      <a href="#contact" class="btn-filled" style="display:inline-block;margin-top:1rem;">Work With Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+<section id="testimonials">
+  <div class="test-header">
+    <div class="section-tag">Client Voices</div>
+    <h2 class="section-heading">What Our Clients Say</h2>
+  </div>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-quote">"</div>
+      <p class="test-text">Graphika Hub completely transformed our brand. Truly world-class work at an accessible price. The logo they designed is now instantly recognisable across our entire market.</p>
+      <div class="test-footer">
+        <div class="test-avatar" style="background:var(--turquoise)">AK</div>
+        <div>
+          <div class="test-name">Amina Karimi</div>
+          <div class="test-role">CEO, Amani Foods Ltd</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote">"</div>
+      <p class="test-text">Our campaign visuals got so many compliments. The team understood our vision immediately and delivered well ahead of schedule. Will be coming back for every project.</p>
+      <div class="test-footer">
+        <div class="test-avatar" style="background:var(--purple)">BM</div>
+        <div>
+          <div class="test-name">Brian Mwangi</div>
+          <div class="test-role">Marketing Director, NexaFin</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote">"</div>
+      <p class="test-text">Needed a full stationery pack in 48 hours — they delivered flawlessly. The professionalism, creativity, and attention to detail is unmatched. Highly recommended!</p>
+      <div class="test-footer">
+        <div class="test-avatar" style="background:var(--red)">SW</div>
+        <div>
+          <div class="test-name">Sandra Waweru</div>
+          <div class="test-role">Founder, Studio Sawa</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-quote">"</div>
+      <p class="test-text">Everything Graphika Hub creates is fire. They don't just design — they tell your story visually. The best investment I've made for my business. Period.</p>
+      <div class="test-footer">
+        <div class="test-avatar" style="background:#5A3A1A">JO</div>
+        <div>
+          <div class="test-name">James Odhiambo</div>
+          <div class="test-role">Owner, JO Properties</div>
+          <div class="test-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-heading">Let's Create Something Bold.</h2>
+      <p>Ready to transform your brand? We'd love to hear about your project. Reach out and let's build something extraordinary together.</p>
+      <ul class="contact-list">
+        <li>📞 <a href="tel:+254718722952">0718 722 952</a></li>
+        <li>✉ <a href="mailto:av254.designs@gmail.com">av254.designs@gmail.com</a></li>
+        <li>📍 Nairobi, Kenya</li>
+      </ul>
+      <div class="social-btns">
+        <a href="https://x.com/GraphikaHub" target="_blank" class="social-btn" title="X / Twitter">𝕏</a>
+        <a href="https://facebook.com/GraphikaHub" target="_blank" class="social-btn" title="Facebook">f</a>
+        <a href="https://wa.me/254718722952?text=Hello%20Graphikahub" target="_blank" class="social-btn wa" title="WhatsApp">✆</a>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <form id="contact-form" novalidate>
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="cf-name" placeholder="Your full name">
+          <span class="err" id="err-name"></span>
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="cf-email" placeholder="your@email.com">
+          <span class="err" id="err-email"></span>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="cf-phone" placeholder="+254 7XX XXX XXX">
+        </div>
+        <div class="form-group">
+          <label>Service Interested In</label>
+          <select id="cf-service">
+            <option value="">-- Select a service --</option>
+            <option>Branding</option>
+            <option>Posters</option>
+            <option>Campaign Visuals</option>
+            <option>Digital Marketing</option>
+            <option>Business Cards</option>
+            <option>Brochures</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Message *</label>
+          <textarea id="cf-message" rows="5" placeholder="Tell us about your project..."></textarea>
+          <span class="err" id="err-message"></span>
+        </div>
+        <button type="submit">Send Message</button>
+        <div id="form-success" style="display:none;" class="full"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CTA BANNER ═══════════════ -->
+<section class="cta-banner">
+  <h2>Have a Project in Mind?</h2>
+  <p>Let's build something bold together.</p>
+  <div class="cta-btns">
+    <a href="#contact" class="btn-filled">Contact Us</a>
+    <a href="https://wa.me/254718722952?text=Hello%20Graphikahub" target="_blank" class="btn-wa">WhatsApp Us</a>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer id="footer">
+  <div class="footer-top">
+    <div class="footer-logo">
+      <img src="logo.png" alt="Graphika Hub">
+      <p>Nairobi's boldest design studio. We create visuals that speak louder than words.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Branding</a></li>
+        <li><a href="#services">Posters</a></li>
+        <li><a href="#services">Campaign Visuals</a></li>
+        <li><a href="#services">Digital Marketing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Work</h4>
+      <ul>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+254718722952">0718 722 952</a></li>
+        <li><a href="mailto:av254.designs@gmail.com">av254.designs@gmail.com</a></li>
+        <li><a href="https://wa.me/254718722952?text=Hello%20Graphikahub" target="_blank">WhatsApp</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://x.com/GraphikaHub" target="_blank">X (Twitter)</a></li>
+        <li><a href="https://facebook.com/GraphikaHub" target="_blank">Facebook</a></li>
+        <li><a href="https://instagram.com/GraphikaHub" target="_blank">Instagram</a></li>
+        <li><a href="https://wa.me/254718722952?text=Hello%20Graphikahub" target="_blank">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <hr class="footer-divider">
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 Graphika Hub | Designs that Speaks Louder.</span>
+    <div class="footer-socials">
+      <a href="https://x.com/GraphikaHub" target="_blank" class="footer-social-btn">𝕏</a>
+      <a href="https://facebook.com/GraphikaHub" target="_blank" class="footer-social-btn">f</a>
+      <a href="https://wa.me/254718722952?text=Hello%20Graphikahub" target="_blank" class="footer-social-btn">✆</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════ FLOATING BUTTONS ═══════════════ -->
+<div class="float-group" id="float-group">
+  <button id="back-top" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+  <a href="https://wa.me/254718722952?text=Hello%20Graphikahub" target="_blank" id="wa-float">
+    ✆
+    <span class="wa-tooltip">Chat on WhatsApp</span>
+  </a>
+</div>
+
+<!-- ═══════════════ CHATBOT BUTTON ═══════════════ -->
+<button id="chat-btn" onclick="toggleChat()">
+  <div class="ai-grid">
+    <div class="ai-sq"></div><div class="ai-sq"></div>
+    <div class="ai-sq"></div><div class="ai-sq"></div>
+  </div>
+  <span class="chat-notif" id="chat-notif"></span>
+  <span class="chat-tooltip">Chat with Graphika AI</span>
+</button>
+
+<!-- ═══════════════ CHAT PANEL ═══════════════ -->
+<div id="chat-panel">
+  <!-- Header -->
+  <div class="chat-header">
+    <div class="chat-hd-left">
+      <img src="logo.png" alt="Logo">
+      <div>
+        <div class="chat-hd-title" style="display:flex;align-items:center;gap:6px;">
+          Graphika Design AI
+          <span class="chat-online-dot"></span>
+        </div>
+        <div class="chat-hd-role" id="chat-role-label">
+          <span>✦ Your Creative Consultant</span>
+        </div>
+      </div>
+    </div>
+    <div class="chat-hd-right">
+      <button class="chat-icon-btn" title="Reset chat" onclick="resetChat()">↺</button>
+      <button class="chat-icon-btn" title="Close" onclick="toggleChat()">✕</button>
+    </div>
+  </div>
+  <!-- Body -->
+  <div class="chat-body" id="chat-body"></div>
+  <!-- Quick chips -->
+  <div class="quick-chips" id="quick-chips">
+    <button class="chip" onclick="sendChip(this)">Services 🎨</button>
+    <button class="chip" onclick="sendChip(this)">Pricing 💰</button>
+    <button class="chip" onclick="sendChip(this)">Turnaround ⏱</button>
+    <button class="chip" onclick="sendChip(this)">Get a Quote 📩</button>
+    <button class="chip" onclick="sendChip(this)">Portfolio 🖼</button>
+    <button class="chip" onclick="sendChip(this)">Social Media 🌐</button>
+    <button class="chip" onclick="sendChip(this)">WhatsApp Us 📲</button>
+    <button class="chip" onclick="sendChip(this)">Craft My Brief ✍️</button>
+    <button class="chip" onclick="sendChip(this)">Design Tips 💡</button>
+    <button class="chip" onclick="sendChip(this)">Brand Colors 🌈</button>
+    <button class="chip" onclick="sendChip(this)">Logo Process 🔥</button>
+    <button class="chip" onclick="sendChip(this)">About Us 🏢</button>
+    <button class="chip" onclick="sendChip(this)">Meet the CEO 🧠</button>
+    <button class="chip" onclick="sendChip(this)">Testimonials ⭐</button>
+    <button class="chip" onclick="sendChip(this)">Contact 📞</button>
+    <button class="chip" onclick="sendChip(this)">Fun Facts 🎲</button>
+    <button class="chip" onclick="sendChip(this)">Inspiration 🌟</button>
+    <button class="chip" onclick="sendChip(this)">Typography 🔤</button>
+    <button class="chip" onclick="sendChip(this)">Print vs Digital 🖨</button>
+    <button class="chip" onclick="sendChip(this)">Revision Policy 🔁</button>
+  </div>
+  <!-- Input -->
+  <div class="chat-input-bar">
+    <input type="text" id="chat-input" placeholder="Ask me anything about design..." autocomplete="off"
+      onkeydown="if(event.key==='Enter')sendUserMsg()">
+    <button class="chat-send-btn" onclick="sendUserMsg()">→</button>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════ */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 80);
+  document.getElementById('back-top').classList.toggle('show', window.scrollY > 400);
+});
+
+// Active nav link via IntersectionObserver
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a:not(.nav-quote)');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const match = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+      if (match) match.classList.add('active');
+    }
+  });
+}, { threshold: 0.3 });
+sections.forEach(s => observer.observe(s));
+
+// Hamburger
+const hbg = document.getElementById('hamburger');
+const mob = document.getElementById('mobile-menu');
+hbg.addEventListener('click', () => {
+  hbg.classList.toggle('open');
+  mob.classList.toggle('open');
+  document.body.style.overflow = mob.classList.contains('open') ? 'hidden' : '';
+});
+function closeMobile() {
+  hbg.classList.remove('open');
+  mob.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ═══════════════════════════════════════════
+   SERVICE CARDS - INTERSECTION OBSERVER
+═══════════════════════════════════════════ */
+const svcObs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.service-card').forEach(c => svcObs.observe(c));
+
+/* ═══════════════════════════════════════════
+   PORTFOLIO FILTER
+═══════════════════════════════════════════ */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.portfolio-item').forEach(item => {
+      if (filter === 'all' || item.dataset.category === filter) {
+        item.classList.remove('hidden');
+      } else {
+        item.classList.add('hidden');
+      }
+    });
+  });
+});
+
+// Lightbox
+document.querySelectorAll('.portfolio-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const img = item.querySelector('img');
+    const caption = item.querySelector('.overlay span').textContent;
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lb-caption').textContent = caption;
+    const lb = document.getElementById('lightbox');
+    lb.style.display = 'flex';
+  });
+});
+document.getElementById('lb-close').addEventListener('click', () => {
+  document.getElementById('lightbox').style.display = 'none';
+});
+document.getElementById('lightbox').addEventListener('click', function(e) {
+  if (e.target === this) this.style.display = 'none';
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('lightbox').style.display = 'none';
+});
+
+/* ═══════════════════════════════════════════
+   CONTACT FORM VALIDATION
+═══════════════════════════════════════════ */
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  let valid = true;
+  const name = document.getElementById('cf-name');
+  const email = document.getElementById('cf-email');
+  const phone = document.getElementById('cf-phone');
+  const service = document.getElementById('cf-service');
+  const msg = document.getElementById('cf-message');
+
+  // Reset errors
+  ['cf-name','cf-email','cf-message'].forEach(id => {
+    document.getElementById(id).classList.remove('error');
+  });
+  ['err-name','err-email','err-message'].forEach(id => {
+    document.getElementById(id).textContent = '';
+  });
+
+  if (!name.value.trim()) {
+    name.classList.add('error');
+    document.getElementById('err-name').textContent = 'This field is required';
+    valid = false;
+  }
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!email.value.trim() || !emailRegex.test(email.value.trim())) {
+    email.classList.add('error');
+    document.getElementById('err-email').textContent = email.value.trim() ? 'Please enter a valid email' : 'This field is required';
+    valid = false;
+  }
+  if (!msg.value.trim()) {
+    msg.classList.add('error');
+    document.getElementById('err-message').textContent = 'This field is required';
+    valid = false;
+  }
+
+  if (valid) {
+    // Build WhatsApp message with all form data
+    const waText = [
+      '🔔 *NEW ENQUIRY — Graphika Hub Website*',
+      '━━━━━━━━━━━━━━━━━━',
+      `👤 *Name:* ${name.value.trim()}`,
+      `✉️ *Email:* ${email.value.trim()}`,
+      `📞 *Phone:* ${phone.value.trim() || 'Not provided'}`,
+      `🎨 *Service:* ${service.value || 'Not specified'}`,
+      `💬 *Message:*\n${msg.value.trim()}`,
+      '━━━━━━━━━━━━━━━━━━',
+      '📍 Sent via GraphikaHub.com contact form'
+    ].join('\n');
+
+    const waURL = 'https://wa.me/254718722952?text=' + encodeURIComponent(waText);
+
+    // Show success state
+    document.querySelectorAll('#contact-form .form-group').forEach(g => g.style.display = 'none');
+    document.querySelector('#contact-form button[type="submit"]').style.display = 'none';
+    const successEl = document.getElementById('form-success');
+    successEl.innerHTML = '✓ Opening WhatsApp with your message...<br><small style="opacity:0.7;">If it did not open automatically, <a href="' + waURL + '" target="_blank" style="color:#1a7a45;font-weight:700;">click here</a>.</small>';
+    successEl.style.display = 'block';
+
+    // Open WhatsApp after short delay so user sees confirmation
+    setTimeout(() => { window.open(waURL, '_blank'); }, 800);
+  }
+});
+
+/* ═══════════════════════════════════════════
+   CHATBOT ROLE LABELS CYCLER
+═══════════════════════════════════════════ */
+const roleLabels = [
+  '✦ Your Creative Consultant',
+  '✦ Branding Strategist',
+  '✦ Design Brief Crafter',
+  '✦ Powered by Graphika Hub',
+  '✦ Ask Me Anything 🎨',
+  '✦ Typography Expert 🔤',
+  '✦ Color Psychology Pro 🌈',
+  '✦ Print & Digital Specialist 🖨',
+  '✦ Campaign Visual Expert 📣',
+  '✦ Your Brand\'s Best Friend 💼'
+];
+let rolIdx = 0;
+setInterval(() => {
+  rolIdx = (rolIdx + 1) % roleLabels.length;
+  const el = document.getElementById('chat-role-label');
+  el.innerHTML = `<span>${roleLabels[rolIdx]}</span>`;
+}, 3000);
+
+/* ═══════════════════════════════════════════
+   CHATBOT CORE — EXPANDED v2.0
+═══════════════════════════════════════════ */
+let chatOpened = false;
+let chipsHidden = false;
+let isBotTyping = false;
+
+const WELCOME = `Hey there, creative soul! 👋🎨
+
+I am the Graphika Design AI — built by the team at Graphika Hub to help you explore our world of bold, intentional design.
+
+Here is everything I can help you with today:
+
+🎨 Our services and specialisations
+💰 Pricing and packages
+⏱ Turnaround times and deadlines
+✍️ Crafting your full design brief
+🌈 Choosing your brand colors
+🔥 Our logo and branding process
+🖼 Our portfolio and past work
+📲 WhatsApp and contact details
+🌐 All our social media platforms
+💡 Design tips and creative advice
+⭐ What our clients say about us
+🧠 Meet the founder and CEO
+🎓 Ask me anything design related
+🏥 Industry-specific design solutions
+📐 Design principles and theory
+🖨 Print production knowledge
+🔤 Typography and font guidance
+🎭 Design styles and aesthetics
+🛠 Software and tools guidance
+🌍 Branding for any industry
+
+What would you like to explore? 😊`;
+
+function toggleChat() {
+  const panel = document.getElementById('chat-panel');
+  const floatGroup = document.getElementById('float-group');
+  const isOpen = panel.classList.contains('open');
+  if (isOpen) {
+    panel.classList.remove('open');
+    floatGroup.classList.remove('hidden');
+  } else {
+    panel.classList.add('open');
+    floatGroup.classList.add('hidden');
+    if (!chatOpened) {
+      chatOpened = true;
+      document.getElementById('chat-notif').classList.add('gone');
+      setTimeout(() => addBotMessage(WELCOME), 400);
+    }
+  }
+}
+
+function resetChat() {
+  const body = document.getElementById('chat-body');
+  body.innerHTML = '';
+  chipsHidden = false;
+  document.getElementById('quick-chips').style.display = 'flex';
+  setTimeout(() => addBotMessage(WELCOME), 300);
+}
+
+function getTime() {
+  return new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+}
+
+function addUserMessage(text) {
+  const body = document.getElementById('chat-body');
+  const row = document.createElement('div');
+  row.className = 'msg-row user';
+  row.innerHTML = `
+    <div>
+      <div class="msg-bubble">${escHtml(text)}</div>
+      <div class="msg-time">${getTime()}</div>
+    </div>`;
+  body.appendChild(row);
+  scrollChat();
+}
+
+function showTyping() {
+  const body = document.getElementById('chat-body');
+  const row = document.createElement('div');
+  row.className = 'msg-row'; row.id = 'typing-row';
+  row.innerHTML = `
+    <div class="bot-avatar">G</div>
+    <div class="typing-bubble">
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+    </div>`;
+  body.appendChild(row);
+  scrollChat();
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing-row');
+  if (t) t.remove();
+}
+
+function addBotMessage(text) {
+  const body = document.getElementById('chat-body');
+  const row = document.createElement('div');
+  row.className = 'msg-row';
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  const timeEl = document.createElement('div');
+  timeEl.className = 'msg-time'; timeEl.textContent = getTime();
+  const wrap = document.createElement('div');
+  wrap.appendChild(bubble); wrap.appendChild(timeEl);
+  row.innerHTML = `<div class="bot-avatar">G</div>`;
+  row.appendChild(wrap);
+  body.appendChild(row);
+  // Typewriter
+  let i = 0;
+  const chars = text.split('');
+  const timer = setInterval(() => {
+    if (i < chars.length) {
+      bubble.textContent += chars[i++];
+      scrollChat();
+    } else {
+      clearInterval(timer);
+    }
+  }, 18);
+}
+
+function scrollChat() {
+  const body = document.getElementById('chat-body');
+  body.scrollTop = body.scrollHeight;
+}
+
+function escHtml(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function getBotResponse(msg) {
+  const m = msg.toLowerCase();
+
+  // ── DESIGN CRAFT / AI VISUAL ASCII / CREATIVE TOOL ──
+  if (m.includes('create a design') || m.includes('make a design') || m.includes('design for me') || m.includes('craft a design') || m.includes('generate a design') || m.includes('build a design')) {
+    return craftDesignPrompt(msg);
+  }
+
+  // ── SERVICES ──
+  if (m.includes('service') || m.includes('offer') || m.includes('what do you do') || m.includes('specialise') || m.includes('help with') || m.includes('specialize')) {
+    return `We are a full-service creative design studio! 🎨✨\n\n🔥 Branding & Identity — logos, brand guidelines, full visual identity systems\n📌 Posters & Flyers — event, promotional, product launches\n📣 Campaign Visuals — end-to-end print and digital campaign creation\n📱 Digital Marketing Graphics — social media posts, ads, story templates, banners\n💼 Business Cards — premium layouts, print-ready files\n📖 Brochures & Catalogues — bi-fold, tri-fold, multi-page layouts\n🌐 Web Graphics — website banners, UI assets, landing page visuals\n🎥 Motion Graphics — animated social media content (ask for details)\n\nEvery piece we create is bold, strategic, and impossible to ignore. 💪\n\nWhich service interests you most?`;
+  }
+
+  // ── PRICING ──
+  if (m.includes('price') || m.includes('cost') || m.includes('how much') || m.includes('pricing') || m.includes('charges') || m.includes('rates') || m.includes('budget') || m.includes('afford') || m.includes('cheap') || m.includes('expensive') || m.includes('ksh') || m.includes('payment')) {
+    return `Here is our pricing guide! 💰\n\n💼 Business Cards — from KSh 500\n🖼 Single Poster — from KSh 1,500\n📱 Social Media Pack (5 posts) — from KSh 3,000\n📖 Brochure (bi-fold) — from KSh 3,500\n📖 Brochure (tri-fold) — from KSh 5,000\n📣 Campaign Package — from KSh 8,000\n🔥 Logo Design — from KSh 5,000\n🔥 Full Branding Package — from KSh 15,000\n🌐 Full Digital Marketing Kit — from KSh 20,000\n🎥 Animated Social Post — from KSh 2,500\n\n💡 Prices vary by complexity, number of concepts, and revisions.\n\nWant a custom quote tailored to your exact project? 📩\n\n👉 wa.me/254718722952?text=Hello%20Graphikahub%20I%20need%20a%20quote`;
+  }
+
+  // ── TURNAROUND ──
+  if (m.includes('time') || m.includes('how long') || m.includes('turnaround') || m.includes('deadline') || m.includes('urgent') || m.includes('fast') || m.includes('quick') || m.includes('ready') || m.includes('deliver') || m.includes('days') || m.includes('hours')) {
+    return `We are built for speed without sacrificing quality! ⏱🚀\n\n⚡ Business Cards — 24 hours\n🖼 Single Poster — 24 to 48 hours\n📱 Social Media Pack — 2 to 3 days\n📖 Brochure — 2 to 4 days\n📣 Campaign Package — 3 to 7 days\n🔥 Logo Design — 3 to 5 days\n🔥 Full Branding Package — 7 to 14 days\n🌐 Digital Marketing Kit — 5 to 10 days\n\n🚨 Have a same-day or next-day emergency? Tell us — we have handled plenty of last-minute projects and we never compromise on quality. 💪\n\n📲 wa.me/254718722952`;
+  }
+
+  // ── PORTFOLIO ──
+  if (m.includes('portfolio') || m.includes('work') || m.includes('examples') || m.includes('samples') || m.includes('previous') || m.includes('projects') || m.includes('show me') || m.includes('past work')) {
+    return `Our portfolio is a testament to bold, intentional design! 🖼🔥\n\nScroll up to the Portfolio section on this page to explore our latest work including:\n\n🔥 Brand identity systems\n📌 Event and promotional posters\n📱 Digital marketing campaigns\n📣 Full campaign visual suites\n💼 Business stationery packs\n\nEvery project tells a story. Every design has a purpose. 🎯\n\nWant samples specific to your industry? WhatsApp us and we will personally send you the most relevant work! 📲\n\n👉 wa.me/254718722952`;
+  }
+
+  // ── CONTACT ──
+  if (m.includes('contact') || m.includes('reach') || m.includes('find you') || m.includes('location') || m.includes('address') || m.includes('where') || m.includes('office') || m.includes('visit') || m.includes('meet') || m.includes('call')) {
+    return `Here is every way to reach the Graphika Hub team! 📞\n\n📲 WhatsApp: wa.me/254718722952\n📞 Phone: 0718 722 952\n✉️ Email: av254.designs@gmail.com\n📍 Location: Nairobi, Kenya\n\n🕗 We are available Sunday to Friday, 8am to 9pm Nairobi time.\n\n💬 WhatsApp is the fastest way to reach us — most messages are answered within the hour!\n\nYou can also fill in the contact form in the Contact section of this page. 🚀`;
+  }
+
+  // ── WHATSAPP ──
+  if (m.includes('whatsapp') || m.includes(' wa ') || m.includes('text us') || m.includes('message us') || m.includes('ping')) {
+    return `Jump into a WhatsApp conversation with us right now! 📲🟢\n\n👉 wa.me/254718722952?text=Hello%20Graphikahub\n\nJust tap the link, say hello, and tell us what you need. Our team responds fast — usually within the hour! 😊\n\n🕗 Available Sunday to Friday, 8am to 9pm Nairobi time.\n\nWe love talking design, brainstorming ideas, and turning visions into reality! 🎨🔥`;
+  }
+
+  // ── SOCIAL MEDIA ──
+  if (m.includes('social') || m.includes('instagram') || m.includes('facebook') || m.includes('twitter') || m.includes('tiktok') || m.includes('youtube') || m.includes('follow') || m.includes('online') || m.includes('platforms') || m.includes('handle')) {
+    return `Find and follow Graphika Hub across all our platforms! 🌐✨\n\n📘 Facebook — facebook.com/GraphikaHub\n📸 Instagram — instagram.com/GraphikaHub\n🐦 X (Twitter) — x.com/GraphikaHub\n📲 WhatsApp — wa.me/254718722952\n🎵 TikTok — tiktok.com/@GraphikaHub\n▶️ YouTube — youtube.com/@GraphikaHub\n\nFollow us for:\n🔥 Daily design inspiration\n🎨 Behind-the-scenes studio content\n✨ Client project reveals\n💡 Design tips and tutorials\n📣 Exclusive offers and announcements\n\nDrop us a DM on any platform — we are always happy to chat! 💬`;
+  }
+
+  // ── GET QUOTE ──
+  if (m.includes('quote') || m.includes('hire') || m.includes('begin') || m.includes('order') || m.includes('commission') || m.includes('book') || m.includes('need a designer') || m.includes('work with you')) {
+    return `Let us build something incredible together! 🚀🎨\n\nTo create the perfect custom quote for your project, we need these details:\n\n1️⃣ What service do you need?\n2️⃣ Tell us about your business or brand\n3️⃣ Who is your target audience?\n4️⃣ What is your deadline?\n5️⃣ What is your approximate budget?\n6️⃣ Any specific colors, styles, or references you love?\n7️⃣ Where will this design be used — print, digital, or both?\n\nSend your answers to us on WhatsApp and we will respond with a detailed custom quote within a few hours! 💼\n\n👉 wa.me/254718722952?text=Hello%20Graphikahub%20I%20want%20to%20start%20a%20project`;
+  }
+
+  // ── BRIEF ──
+  if (m.includes('brief') || m.includes('design brief') || m.includes('help me design') || m.includes('concept') || m.includes('describe my project')) {
+    return `Let us craft your complete design brief together! ✍️🎨\n\nAnswer these questions and I will build a professional brief for your project:\n\n📌 BRAND NAME — What is the name of your business or project?\n🎯 OBJECTIVE — What is this design meant to achieve?\n👥 TARGET AUDIENCE — Who will see this design?\n🎨 DESIGN STYLE — Bold? Minimal? Elegant? Playful?\n🌈 COLOR PREFERENCES — Do you have brand colors?\n🔤 TYPOGRAPHY FEEL — Modern, classic, handwritten, or techy?\n💡 INSPIRATION — Name 3 brands or designs you admire.\n🖼 FORMAT — Where will this be used?\n📅 DEADLINE — When do you need the final files?\n💰 BUDGET — What is your range?\n\nReply with your answers and I will compile your full creative brief! 🚀`;
+  }
+
+  // ── DESIGN TIPS ──
+  if (m.includes('tip') || m.includes('advice') || m.includes('design tips') || m.includes('improve') || m.includes('learn') || m.includes('how to design') || m.includes('design advice') || m.includes('better design')) {
+    return `Here are Graphika Hub's top design tips! 💡🎨\n\n1️⃣ Whitespace is your best friend — never fear empty space.\n2️⃣ Stick to a maximum of 3 colors for clean, professional output.\n3️⃣ Typography is design — a great font transforms everything.\n4️⃣ Contrast is everything — if it is hard to read, it does not work.\n5️⃣ Design for your audience, not for yourself.\n6️⃣ Hierarchy guides the eye — most important element biggest.\n7️⃣ Consistency builds trust — same fonts, colors, style always.\n8️⃣ Always design at high resolution — 300dpi minimum for print.\n9️⃣ Less decoration, more intention — every element must earn its place.\n🔟 Get feedback before finalising — a fresh eye catches everything.\n\n🎓 Tips from Vincent Agumba, Graphika Hub founder! 😄\n\nWant professional eyes on your project? 👉 wa.me/254718722952`;
+  }
+
+  // ── ABOUT / STUDIO ──
+  if (m.includes('about') || m.includes('who are you') || m.includes('graphika') || m.includes('studio') || m.includes('team') || m.includes('founded') || m.includes('story') || m.includes('history') || m.includes('company') || m.includes('background')) {
+    return `Here is the Graphika Hub story! 🏢🔥\n\nGraphika Hub is a bold, results-obsessed graphic design studio born in Nairobi, Kenya — with a vision that stretches far beyond the continent.\n\n🎯 We were built on a single belief: that great design is the most powerful language a business can speak.\n\n🌍 We fuse raw artistic creativity with sharp strategic thinking to produce designs that do not just look good — they perform.\n\n📊 We have proudly served 80+ clients across Kenya and East Africa, delivering 200+ projects spanning branding, digital campaigns, print design, and full creative identities.\n\n⭐ Every client rates us 5 stars — not just for our design quality, but for our speed, communication, and passion.\n\n📍 Nairobi born. Globally minded. Creatively unstoppable. 🌐\n\nWant to be our next success story? 👉 wa.me/254718722952`;
+  }
+
+  // ── CEO / FOUNDER ──
+  if (m.includes('ceo') || m.includes('founder') || m.includes('vincent') || m.includes('agumba') || m.includes('owner') || m.includes('who made') || m.includes('who built') || m.includes('who created') || m.includes('who runs') || m.includes('boss') || m.includes('director')) {
+    return `Meet the brilliant mind behind Graphika Hub! 🧠🔥\n\n👨‍💼 VINCENT AGUMBA\nFounder, CEO & Lead Creative Director\n\n🎓 By day, Vincent is a Chemistry and Physics teacher — a man who understands precision and elegant systems. And guess what? So does great design.\n\n🎨 By passion, Vincent is a self-driven graphic designer and web developer who turned a love for visual storytelling into a full creative studio.\n\n💡 What makes Vincent unique:\n— He approaches design like science: curiosity, rigour, and relentless pursuit of perfection.\n— He sees color theory the way he sees chemistry — every element has a role.\n— He codes as fluently as he designs, bridging beautiful visuals and digital experiences.\n\n🌍 Born in Kenya, built Graphika Hub to give African businesses world-class design.\n\n🔥 His philosophy: 'A great design speaks. It sells. It stays in the mind long after first glance.'\n\n📲 Work directly with Vincent:\n👉 wa.me/254718722952?text=Hello%20Vincent%20I%20found%20you%20via%20Graphika%20Hub`;
+  }
+
+  // ── TESTIMONIALS ──
+  if (m.includes('testimonial') || m.includes('review') || m.includes('clients say') || m.includes('feedback') || m.includes('rating') || m.includes('trust') || m.includes('reputation') || m.includes('recommend')) {
+    return `Here is what our clients say about working with Graphika Hub! ⭐\n\n💬 Amina Karimi — CEO, Amani Foods Ltd\n"Graphika Hub completely transformed our brand. Truly world-class work at an accessible price."\n\n💬 Brian Mwangi — Marketing Director, NexaFin\n"Our campaign visuals got so many compliments. Delivered well ahead of schedule. Will be coming back."\n\n💬 Sandra Waweru — Founder, Studio Sawa\n"I needed a full stationery pack in 48 hours. They delivered flawlessly. Unmatched professionalism."\n\n💬 James Odhiambo — Owner, JO Properties\n"Everything Graphika Hub creates is fire. The best investment I have made for my business."\n\n⭐ Rated 5 stars across all client reviews.\n\nReady to become our next success story? 👉 wa.me/254718722952`;
+  }
+
+  // ── COLORS ──
+  if (m.includes('color') || m.includes('colour') || m.includes('palette') || m.includes('scheme') || m.includes('which color') || m.includes('brand color') || m.includes('color psychology')) {
+    return `Color is one of the most powerful tools in design! 🌈🎨\n\n🔵 Blue — trust, professionalism, stability. Finance, healthcare, tech.\n🔴 Red — energy, passion, urgency. Food, fashion, bold consumer brands.\n🟢 Green — growth, health, nature. Wellness, eco, agriculture.\n🟡 Yellow — optimism, creativity, warmth. Youth, lifestyle, food.\n🟣 Purple — luxury, wisdom, creativity. Premium beauty and high-end brands.\n🩵 Turquoise — innovation, clarity, modernity. Creative studios, tech.\n⚫ Black — sophistication, power, elegance. Luxury fashion and premium services.\n🟤 Brown — warmth, reliability, earthiness. Artisan, coffee, heritage.\n\n💡 Pro tip from Vincent: The best brand colors are not chosen for personal preference — they are chosen for emotional strategy.\n\nWant us to build a custom color system for your brand? 🎨\n👉 wa.me/254718722952`;
+  }
+
+  // ── LOGO PROCESS ──
+  if (m.includes('logo') || m.includes('brand identity') || m.includes('symbol') || m.includes('icon') || m.includes('logo process') || m.includes('how do you create') || m.includes('design process')) {
+    return `Our logo design process is a 6-step journey to brand greatness! 🔥\n\n1️⃣ DISCOVERY — We learn everything about your brand, audience, and vision.\n2️⃣ RESEARCH — We study your industry, competitors, and design trends.\n3️⃣ IDEATION — We sketch 10-15 raw concepts before touching the screen.\n4️⃣ DESIGN — We craft 3 refined digital concepts in full color.\n5️⃣ PRESENTATION — We present each concept with rationale and brand context.\n6️⃣ REFINEMENT — We refine your chosen concept until it is absolutely perfect.\n\n📦 Final delivery includes:\n— PNG (transparent background)\n— SVG (scalable vector)\n— PDF (print-ready)\n— Brand color codes and font files\n— Brand usage guidelines\n\n⏱ Timeline: 3 to 5 days\n💰 Starting from KSh 5,000\n\n🚀 Ready to build your brand? 👉 wa.me/254718722952`;
+  }
+
+  // ── FUN FACTS ──
+  if (m.includes('fun fact') || m.includes('interesting') || m.includes('did you know') || m.includes('random') || m.includes('trivia')) {
+    return `Here are some wild design fun facts! 🎲🤯\n\n🎨 The average human processes visuals 60,000x faster than text.\n👁 It takes just 0.05 seconds to form a first impression of a website.\n🌈 Color increases brand recognition by up to 80%.\n📐 The golden ratio (1:1.618) has been used in design since ancient Greece.\n🔤 Over 500,000 fonts exist in the world — we know which ones actually work.\n💡 90% of all purchasing decisions are influenced by visual factors.\n🖨 The first printed advertisement dates back to 1477 — William Caxton, England.\n📱 Instagram's first logo was designed in 2 hours by a co-founder sketching on paper.\n🎯 Nike's iconic swoosh was designed by a student for just $35 in 1971.\n🧠 Red makes people feel hungrier — that is why McDonald's, KFC, and Pizza Hut all use it!\n\n🔥 At Graphika Hub, we use every one of these principles strategically in your designs.\n\nWant to see what we can create for you? 👉 wa.me/254718722952`;
+  }
+
+  // ── INSPIRATION ──
+  if (m.includes('inspiration') || m.includes('inspire') || m.includes('motivat') || m.includes('where do you get ideas') || m.includes('creative block') || m.includes('stuck')) {
+    return `Here is how we find and stay inspired at Graphika Hub! 🌟✨\n\n🌍 We look to African art, patterns, and cultural heritage for bold, authentic inspiration.\n📱 We study global brands — Apple, Nike, Supreme, Off-White — to understand what makes legends.\n🎨 Behance, Dribbble, and Pinterest are our daily design feeds.\n📸 Street photography, architecture, nature — everything visual is a reference.\n🎵 Music actually shapes design mood — a lo-fi playlist hits different when designing luxury vs street culture.\n\n💡 How to beat creative block:\n1. Step away for 30 minutes — your brain needs breathing room.\n2. Look at designs in completely different industries.\n3. Sketch by hand first — no screens.\n4. Change your environment — coffee shops, parks, new spaces spark ideas.\n5. Listen to your client's audience, not just your client.\n\n🔥 At Graphika Hub, we never chase trends — we chase truth. The most powerful designs tell a real story.\n\nLet us bring your story to life! 👉 wa.me/254718722952`;
+  }
+
+  // ── TYPOGRAPHY ──
+  if (m.includes('typography') || m.includes('font') || m.includes('typeface') || m.includes('text style') || m.includes('which font') || m.includes('best font')) {
+    return `Typography is 50% of any design — here is the Graphika Hub type guide! 🔤✨\n\n📚 FONT CATEGORIES:\n🔠 Serif — tradition, authority, trust. (Times New Roman, Garamond, Playfair)\n🔡 Sans-serif — clean, modern, approachable. (Helvetica, Futura, DM Sans)\n✍️ Script — elegance, personality, creativity. (Great Vibes, Pacifico, Dancing Script)\n🔠 Display — bold, unique, attention-grabbing. (Bebas Neue, Anton, Black Han Sans)\n🖥 Monospace — technical, precise, coding. (Courier, Space Mono, Fira Code)\n\n💡 PRO PAIRING RULES:\n— Pair a bold display font with a clean body font.\n— Never use more than 2 fonts in one design.\n— Scale creates hierarchy — not different fonts.\n— Line spacing (leading) should be 1.4x–1.6x your font size.\n\n🔥 At Graphika Hub, we pair fonts like flavors — they have to taste right together.\n\nWant us to select the perfect type system for your brand? 👉 wa.me/254718722952`;
+  }
+
+  // ── PRINT VS DIGITAL ──
+  if (m.includes('print') || m.includes('digital') || m.includes('print vs digital') || m.includes('which is better') || m.includes('physical') || m.includes('online') || m.includes('screen')) {
+    return `Print vs Digital — a question we love to answer! 🖨📱\n\n🖨 PRINT DESIGN:\n✅ Physical, tangible, longer-lasting impression\n✅ High perceived value — premium brands choose print\n✅ Perfect for business cards, brochures, posters, banners\n⚠️ Higher cost per unit\n⚠️ Harder to update or change quickly\n📐 Must be 300dpi, CMYK color mode, with bleed margins\n\n📱 DIGITAL DESIGN:\n✅ Instant delivery and easy to update\n✅ Trackable — see exactly who clicks and engages\n✅ Cost-effective for large audiences\n✅ Perfect for social media, ads, email, websites\n⚠️ Shorter attention span — you have 3 seconds to hook\n⚠️ Screen colors (RGB) differ from print (CMYK)\n\n💡 GRAPHIKA HUB RECOMMENDATION:\n The most powerful brands use BOTH. A cohesive print + digital strategy builds trust faster than either alone.\n\nWe design for both — and ensure your brand looks identical across every format. 💪\n\n📲 wa.me/254718722952`;
+  }
+
+  // ── REVISION POLICY ──
+  if (m.includes('revision') || m.includes('changes') || m.includes('edit') || m.includes('amend') || m.includes('update') || m.includes('redo') || m.includes('not happy') || m.includes('modify')) {
+    return `Our revision policy is built on one principle — you love the final result! 🔁✅\n\n📋 REVISION ROUNDS BY SERVICE:\n\n💼 Business Cards — 2 free revisions\n🖼 Poster / Flyer — 2 free revisions\n📱 Social Media Pack — 2 free revisions\n📖 Brochure — 3 free revisions\n🔥 Logo Design — 3 free revisions\n🔥 Full Branding Package — 5 free revisions\n📣 Campaign Package — 4 free revisions\n\n💡 What counts as a revision?\nColor changes, font swaps, text edits, layout tweaks — these all count.\n\nWhat does NOT count:\nCompletely new concepts or changing the entire direction mid-project.\n\n🚀 Need extra revisions beyond the included rounds? We charge a small fee per additional round — always fair and transparent.\n\n⭐ 95% of our clients are fully satisfied before using even half their revisions — that is how well we listen from day one!\n\n📲 wa.me/254718722952`;
+  }
+
+  // ── FILE FORMATS ──
+  if (m.includes('file format') || m.includes('file type') || m.includes('svg') || m.includes('png') || m.includes('pdf') || m.includes('ai ') || m.includes('psd') || m.includes('what files') || m.includes('deliverable')) {
+    return `Here is exactly what files you get when working with Graphika Hub! 📁🎨\n\n📦 STANDARD DELIVERABLES:\n— PNG (transparent bg, web & digital use)\n— JPG (compressed, social media & print preview)\n— PDF (print-ready, high resolution)\n— SVG (scalable vector, any size without quality loss)\n— AI or PSD (editable source files — on request)\n\n🖨 FOR PRINT:\nAll files supplied at 300dpi minimum, CMYK color mode, with correct bleed and margin settings. Print-ready guaranteed.\n\n📱 FOR DIGITAL:\nFiles exported at 72-96 PPI, RGB color mode, optimized for fast loading and screen clarity.\n\n💡 Pro tip: Always keep your SVG and PDF files — they will never lose quality no matter how large you scale them. Perfect for billboards and vehicle wraps.\n\nNeed a specific format not listed? Just ask — we customise deliverables for every project! 📲\n👉 wa.me/254718722952`;
+  }
+
+  // ── BRANDING ELEMENTS ──
+  if (m.includes('brand guideline') || m.includes('brand guide') || m.includes('style guide') || m.includes('brand book') || m.includes('brand manual') || m.includes('visual identity')) {
+    return `A brand guidelines document is the bible of your visual identity! 📖🔥\n\nHere is everything our full brand guidelines package includes:\n\n🔠 Logo usage — correct sizes, spacing, clear space rules\n🚫 Logo misuse — what NEVER to do with your logo\n🌈 Color palette — primary, secondary, and accent colors with HEX, RGB, and CMYK codes\n🔤 Typography system — heading fonts, body fonts, sizing hierarchy\n📐 Layout principles — grid systems, spacing, and composition rules\n🖼 Imagery style — photo style, illustration direction, icon style\n✍️ Tone of voice — how your brand writes and speaks\n📱 Digital applications — social media templates, email signatures\n🖨 Print applications — business card, letterhead, envelope\n\n💡 Why you need one:\nWithout brand guidelines, every piece of communication looks slightly different — eroding trust and recognition.\n\n💰 Included FREE in our Full Branding Package (from KSh 15,000)\n\n📲 wa.me/254718722952`;
+  }
+
+  // ── SOCIAL MEDIA STRATEGY ──
+  if (m.includes('social media strategy') || m.includes('content plan') || m.includes('content calendar') || m.includes('posting strategy') || m.includes('grow my') || m.includes('engagement') || m.includes('followers')) {
+    return `A strong social media visual strategy starts with consistency! 📱🚀\n\n📋 GRAPHIKA HUB'S 5 PILLARS OF SOCIAL MEDIA DESIGN:\n\n1️⃣ CONSISTENT BRAND COLORS — every post uses YOUR palette. Followers start recognising you on sight.\n\n2️⃣ VISUAL HIERARCHY — most important info biggest. CTA always visible.\n\n3️⃣ PLATFORM-SPECIFIC SIZING:\n— Instagram Feed: 1080x1080px\n— Instagram Story: 1080x1920px\n— Facebook Cover: 820x312px\n— LinkedIn Banner: 1584x396px\n— Twitter/X Header: 1500x500px\n\n4️⃣ CONTENT MIX — 3-2-1 rule: 3 value posts, 2 engagement posts, 1 promotional post.\n\n5️⃣ TEMPLATE SYSTEM — create a set of branded templates so every post looks cohesive without starting from scratch.\n\n🎯 We create complete social media design kits at Graphika Hub — everything you need to post confidently, consistently, and boldly.\n\n💰 Social Media Pack from KSh 3,000\n\n📲 wa.me/254718722952`;
+  }
+
+  // ── LOGO TYPES ──
+  if (m.includes('logo type') || m.includes('wordmark') || m.includes('lettermark') || m.includes('monogram') || m.includes('emblem') || m.includes('combination mark') || m.includes('mascot logo') || m.includes('abstract logo')) {
+    return `There are 7 main types of logos — let us break them down! 🔥🎨\n\n1️⃣ WORDMARK — company name styled as a logo. (Google, Coca-Cola, FedEx)\n2️⃣ LETTERMARK — initials only. (IBM, NASA, HBO, H&M)\n3️⃣ PICTORIAL MARK — a standalone symbol/icon. (Apple, Twitter bird, Shell)\n4️⃣ ABSTRACT MARK — non-literal geometric form. (Nike swoosh, Pepsi circle, Adidas)\n5️⃣ COMBINATION MARK — symbol + wordmark. (Amazon, Burger King, Lacoste)\n6️⃣ EMBLEM — text inside a shape. (Starbucks, Harley-Davidson, NFL)\n7️⃣ MASCOT — illustrated character. (KFC's Colonel, Michelin Man, Mr. Peanut)\n\n💡 Which is right for you?\n— New brand with no recognition yet? → Combination Mark (most versatile).\n— Premium or luxury? → Wordmark or Lettermark.\n— Community or sports brand? → Emblem or Mascot.\n\nOur team will help you choose the perfect logo type for YOUR business. 🎯\n\n📲 wa.me/254718722952`;
+  }
+
+  // ── COMPOSITION / LAYOUT ──
+  if (m.includes('composition') || m.includes('layout') || m.includes('rule of thirds') || m.includes('grid') || m.includes('balance') || m.includes('alignment') || m.includes('spacing')) {
+    return `Composition is the silent language of design! 📐🎨\n\n🏆 THE 7 PRINCIPLES OF GREAT COMPOSITION:\n\n1️⃣ RULE OF THIRDS — divide your canvas into a 3x3 grid. Place key elements at intersections.\n2️⃣ VISUAL HIERARCHY — most important element gets the most visual weight.\n3️⃣ BALANCE — elements should feel stable. Symmetrical or intentionally asymmetric.\n4️⃣ CONTRAST — dark vs light, big vs small, bold vs thin. Contrast creates focus.\n5️⃣ ALIGNMENT — every element should have a reason for where it sits. No random placement.\n6️⃣ PROXIMITY — related elements grouped together. Unrelated elements separated.\n7️⃣ WHITE SPACE — breathing room around elements. Luxury brands use this masterfully.\n\n💡 The golden grid:\nEvery Graphika Hub design is built on a rigorous grid system — nothing is placed by eye.\n\n🎓 Pro insight from Vincent: "Most bad designs have great individual elements in the wrong places."\n\nWant a design built on these principles? 👉 wa.me/254718722952`;
+  }
+
+  // ── MOCKUPS ──
+  if (m.includes('mockup') || m.includes('mock up') || m.includes('preview') || m.includes('see how it looks') || m.includes('visualize') || m.includes('presentation') || m.includes('how will it look')) {
+    return `Every Graphika Hub delivery includes professional mockup previews! 🖼✨\n\nWe present your designs in real-world contexts so you can see exactly how they will look before going to print or going live:\n\n📱 Social media mockups — phone screens showing your posts in-feed\n💼 Business card mockups — premium desk and hand-held presentations\n🖨 Print mockups — brochures, posters, and stationery in lifestyle settings\n👕 Apparel mockups — t-shirts, caps, uniforms with your brand\n🏪 Signage mockups — storefronts, billboards, vehicle wraps\n🖥 Web/digital mockups — your designs on screens and devices\n\n💡 Why mockups matter:\nThey bridge the gap between a flat design file and real-world application. Clients make better decisions when they can visualise the final product.\n\n🎯 All mockups are included FREE in our deliverables — because we want you to be 100% confident before going to production.\n\n📲 wa.me/254718722952`;
+  }
+
+  // ── DESIGN TRENDS 2024/2025 ──
+  if (m.includes('trend') || m.includes('modern design') || m.includes('2024') || m.includes('2025') || m.includes('latest in design') || m.includes('what is trending') || m.includes('contemporary')) {
+    return `Here are the hottest design trends right now! 🔥🌟\n\n1️⃣ ANTI-DESIGN — breaking rules on purpose. Raw, imperfect, brutalist aesthetics.\n2️⃣ BENTO BOX LAYOUTS — grid-based UI with cards of varying sizes. (Big on Apple.)\n3️⃣ KINETIC TYPOGRAPHY — text that moves, morphs, and breathes.\n4️⃣ 3D & INFLATED ELEMENTS — puffy, bubbly, dimensional shapes and logos.\n5️⃣ RETRO REVIVAL — 70s, 80s, and 90s aesthetics remixed with modern tools.\n6️⃣ MAXIMALIST PATTERNS — bold, busy, layered patterns for packaging and fashion.\n7️⃣ ENVIRONMENTAL DESIGN — earthy tones, organic textures, sustainable aesthetics.\n8️⃣ GLASSMORPHISM EVOLVED — frosted glass effects with depth and blur.\n9️⃣ AI-AUGMENTED DESIGN — using AI for ideation, never as a replacement for strategy.\n🔟 HYPER-LOCAL AESTHETICS — brands rooting their identity in cultural heritage.\n\n🌍 At Graphika Hub, we embrace Trend #10 deeply — African visual culture is finally getting its global moment.\n\nWant a design that is both trendy AND timeless? 👉 wa.me/254718722952`;
+  }
+
+  // ── PACKAGING ──
+  if (m.includes('packag') || m.includes('label') || m.includes('product design') || m.includes('box design') || m.includes('wrapper') || m.includes('bottle') || m.includes('container')) {
+    return `Packaging design is where brands win or lose at the point of sale! 📦🔥\n\n💡 Why packaging design matters:\n— 72% of consumers say packaging design influences their buying decision.\n— Products with premium packaging are perceived as 37% more valuable.\n— Your packaging IS your brand's first physical handshake with a customer.\n\n🎨 What we design at Graphika Hub:\n— Food and beverage labels and packaging\n— Cosmetics and beauty product packaging\n— Retail box and sleeve designs\n— Pouch and sachet label designs\n— Gift packaging and premium wrapping\n— Eco-friendly sustainable packaging design\n\n📐 Technical requirements we handle:\n— Dieline creation (the flat cutting template)\n— CMYK color separation for accurate print\n— Regulatory text and barcode placement\n— Pantone spot color matching\n— Print-ready file preparation for any printer\n\n💰 Packaging design from KSh 8,000\n\n📲 wa.me/254718722952`;
+  }
+
+  // ── POSTER TYPES ──
+  if (m.includes('event poster') || m.includes('movie poster') || m.includes('music poster') || m.includes('promotional poster') || m.includes('concert') || m.includes('flyer')) {
+    return `We have designed every type of poster you can imagine! 🎭🎨\n\n📌 POSTER TYPES WE CREATE:\n\n🎉 Event Posters — concerts, conferences, launches, exhibitions\n🍔 Promotional Posters — sales, offers, new products\n🎓 Educational Posters — awareness campaigns, infographics\n🎬 Entertainment Posters — movies, shows, theater, sports\n🏪 Retail POS Posters — in-store display, window graphics\n🌍 Campaign Posters — political, social, community campaigns\n📅 Calendar/Schedule Posters — programs, timetables\n🎨 Art Posters — fine art prints, limited editions\n\n✅ WHAT EVERY GRAPHIKA HUB POSTER INCLUDES:\n— High impact visual hierarchy\n— Brand-consistent color and typography\n— Print-ready 300dpi file\n— Web/social version optimized separately\n— Free revisions (2 rounds)\n\n⏱ Turnaround: 24 to 48 hours\n💰 Starting from KSh 1,500\n\nNeed a poster that stops people mid-scroll? 👉 wa.me/254718722952`;
+  }
+
+  // ── BUSINESS GROWTH ──
+  if (m.includes('grow my business') || m.includes('more customers') || m.includes('sales') || m.includes('marketing help') || m.includes('attract clients') || m.includes('brand awareness') || m.includes('visibility')) {
+    return `Design is your most powerful growth tool — here is why! 📈🔥\n\n🎯 THE DESIGN-TO-GROWTH CONNECTION:\n\n1️⃣ FIRST IMPRESSIONS — 94% of first impressions are design-related. Before you say a word, your visuals speak.\n\n2️⃣ TRUST & CREDIBILITY — professional design builds trust instantly. Poor design destroys it just as fast.\n\n3️⃣ BRAND RECOGNITION — consistent design across all touchpoints makes you 3.5x more recognisable.\n\n4️⃣ CONVERSION RATES — well-designed ads, posts, and landing pages convert up to 200% better than generic ones.\n\n5️⃣ WORD OF MOUTH — stunning designs get shared. Every share is free marketing.\n\n🌍 At Graphika Hub, we have helped 80+ businesses across Kenya go from invisible to unforgettable through strategic design.\n\n💡 The question is never "Can I afford good design?"\nThe real question is "Can I afford NOT to have it?"\n\n🚀 Let us grow your business through bold design.\n👉 wa.me/254718722952`;
+  }
+
+  // ── VECTOR VS RASTER ──
+  if (m.includes('vector') || m.includes('raster') || m.includes('bitmap') || m.includes('pixel') || m.includes('scalable') || m.includes('resolution') || m.includes('dpi')) {
+    return `Vector vs Raster — one of the most important distinctions in design! 🎓🔍\n\n📐 VECTOR GRAPHICS:\n— Made of mathematical paths, not pixels\n— Scale to ANY size with zero quality loss\n— Perfect for logos, icons, and illustrations\n— File formats: SVG, AI, EPS, PDF\n— Small file size\n✅ ALWAYS ask for your logo in vector format\n\n🖼 RASTER GRAPHICS:\n— Made of pixels (tiny colored squares)\n— Quality degrades when scaled up\n— Perfect for photos, textures, and digital art\n— File formats: JPG, PNG, PSD, TIFF\n— Larger file size\n⚠️ Raster logos look blurry on large formats\n\n💡 Real world example:\nA vector logo looks perfect on a business card AND a 10-meter billboard.\nA raster logo looks fine on a card but pixelated and unprofessional on a billboard.\n\n🎯 At Graphika Hub, ALL logos and identity files are delivered in vector format as standard. We never deliver raster-only logos.\n\n📲 wa.me/254718722952`;
+  }
+
+  // ── DESIGN FOR STARTUPS ──
+  if (m.includes('startup') || m.includes('new business') || m.includes('just starting') || m.includes('beginning my brand') || m.includes('launch') || m.includes('entrepreneur')) {
+    return `Welcome to the most exciting phase of your journey! 🚀✨\n\nHere is everything a startup needs from a design studio:\n\n🔥 PHASE 1 — FOUNDATION (Start here):\n— Logo design (your brand's face)\n— Color palette + typography system\n— Brand guidelines document\n\n💼 PHASE 2 — PRINT ESSENTIALS:\n— Business cards (make every handshake count)\n— Letterhead + email signature\n— Presentation deck template\n\n📱 PHASE 3 — DIGITAL PRESENCE:\n— Social media profile images and covers\n— Social media post templates (5-pack)\n— WhatsApp Business profile image\n\n📣 PHASE 4 — CAMPAIGNS:\n— Launch poster or flyer\n— Digital ad creatives\n— Email marketing banner\n\n🎁 GRAPHIKA HUB STARTUP PACKAGE:\nAll of the above for one fixed rate — ask us for a custom bundle quote!\n\n💡 Pro tip from Vincent: "Invest in your brand identity before you invest in advertising. Ads bring people in. Great design makes them stay."\n\n📲 wa.me/254718722952?text=Hello%20Graphikahub%20I%20have%20a%20startup`;
+  }
+
+  // ── REBRANDING ──
+  if (m.includes('rebrand') || m.includes('refresh') || m.includes('update my logo') || m.includes('redesign') || m.includes('modernize') || m.includes('old brand') || m.includes('brand update')) {
+    return `Thinking about a rebrand? Here is how to know if it is time! 🔄🔥\n\n⚠️ SIGNS YOU NEED A REBRAND:\n— Your logo looks outdated or pixelated\n— Your business has evolved but your visuals haven't\n— You are embarrassed to hand out your business card\n— You attract the wrong audience\n— A competitor has a better-looking brand than you\n— Your brand doesn't work across all platforms\n— You are entering a new market or premium segment\n\n💡 TYPES OF BRAND REFRESH:\n\n🔄 BRAND EVOLUTION — subtle modernisation. Same essence, fresher execution.\n🆕 FULL REBRAND — complete new identity. New name, logo, colors, everything.\n💊 BRAND REFRESH — update colors and fonts while keeping core identity.\n\n✅ WHAT GRAPHIKA HUB DOES DIFFERENTLY:\nWe do not just redesign — we re-strategise. A great rebrand starts with understanding why the old one stopped working.\n\n💰 Rebranding from KSh 8,000\n\n📲 wa.me/254718722952?text=Hello%20Graphikahub%20I%20want%20to%20rebrand`;
+  }
+
+  // ── MINIMALISM ──
+  if (m.includes('minimal') || m.includes('minimalist') || m.includes('simple design') || m.includes('clean design') || m.includes('less is more') || m.includes('whitespace')) {
+    return `Minimalism is the hardest style to execute well — and the most powerful when done right! ⚪🖤\n\n💡 THE PHILOSOPHY OF MINIMAL DESIGN:\n"Perfection is achieved not when there is nothing more to add, but when there is nothing more to take away." — Antoine de Saint-Exupéry\n\n🎯 WHAT MINIMALISM IS:\n— Strategic use of white space\n— Maximum 2 colors for impact\n— Single focal point per design\n— Typography doing the heavy lifting\n— Every element earning its place\n\n🚫 WHAT MINIMALISM IS NOT:\n— Lazy or empty design\n— Boring or forgettable\n— Cheap or easy to create\n\n🏆 BRANDS THAT MASTER MINIMALISM:\nApple, Muji, Aesop, Supreme, Rimowa\n\n💡 Graphika Hub truth: The boldest statement is sometimes a single word in the right font on a white background.\n\n🎨 We design across ALL styles — from bold maximalism to refined minimalism. We match the style to YOUR brand's personality.\n\n📲 wa.me/254718722952`;
+  }
+
+  // ── DESIGN SOFTWARE ──
+  if (m.includes('software') || m.includes('tool') || m.includes('what do you use') || m.includes('adobe') || m.includes('illustrator') || m.includes('photoshop') || m.includes('figma') || m.includes('canva') || m.includes('indesign')) {
+    return `Here is what powers Graphika Hub's creative engine! 🛠️🎨\n\n💻 OUR PRIMARY DESIGN TOOLS:\n\n🎨 Adobe Illustrator — all vector artwork, logos, brand identity\n🖼 Adobe Photoshop — photo editing, compositing, raster artwork\n📐 Adobe InDesign — multi-page layouts, brochures, catalogues\n🎬 Adobe After Effects — motion graphics and animation\n✏️ Figma — UI/UX design, web graphics, digital products\n📊 Adobe XD — app interface prototypes\n\n💡 What about Canva?\nCanva is a great tool for quick edits but has serious limitations for professional work:\n— No vector export (no SVG/AI files)\n— Limited typography control\n— Templates look similar to every other brand\n— Not suitable for print-ready files\n\nAt Graphika Hub, we use professional-grade tools to deliver professional-grade output. Every file is built from scratch — never from a Canva template.\n\n🎓 Founder Vincent also builds custom Figma design systems for digital brands.\n\n📲 wa.me/254718722952`;
+  }
+
+  // ── DESIGN FOR NONPROFITS / NGOs ──
+  if (m.includes('ngo') || m.includes('nonprofit') || m.includes('charity') || m.includes('community') || m.includes('social impact') || m.includes('npo') || m.includes('foundation')) {
+    return `We are proud to support organisations that are changing the world! 🌍❤️\n\nAt Graphika Hub, we have a special passion for NGOs, foundations, and community organisations. Here is why good design matters more for nonprofits than anyone else:\n\n💡 DONORS AND BENEFACTORS make decisions based on professionalism and trust. A strong visual identity tells them: "These people are serious about their mission."\n\n📋 WHAT WE OFFER NGOs:\n— Full brand identity systems\n— Annual report design\n— Fundraising campaign visuals\n— Awareness poster campaigns\n— Social media design kits\n— Grant proposal document design\n— Event program and banner design\n\n💰 SPECIAL RATES:\nWe offer discounted rates for registered NGOs and community initiatives in Kenya. Reach out and tell us about your mission.\n\n🤝 Some causes are bigger than business — and design can amplify their voice globally.\n\n📲 wa.me/254718722952?text=Hello%20Graphikahub%20I%20represent%20an%20NGO`;
+  }
+
+  // ── DESIGN MISTAKES ──
+  if (m.includes('mistake') || m.includes('bad design') || m.includes('common error') || m.includes('design don') || m.includes('avoid') || m.includes('wrong design')) {
+    return `The most common design mistakes we see — and how to fix them! ❌✅\n\n❌ MISTAKE 1 — Too many fonts\n✅ FIX: Maximum 2 fonts. 1 for headlines, 1 for body.\n\n❌ MISTAKE 2 — Clashing colors\n✅ FIX: Use a color palette tool. Pick 1 dominant + 1 accent + 1 neutral.\n\n❌ MISTAKE 3 — Small text on busy backgrounds\n✅ FIX: Always ensure 4.5:1 contrast ratio minimum.\n\n❌ MISTAKE 4 — Raster logos (pixelated on scale-up)\n✅ FIX: Always have your logo in SVG or AI format.\n\n❌ MISTAKE 5 — No visual hierarchy\n✅ FIX: Ask — what is the one thing I want people to read first? Make that the biggest.\n\n❌ MISTAKE 6 — Ignoring white space\n✅ FIX: Double your padding. No, seriously — double it.\n\n❌ MISTAKE 7 — Using Canva templates as-is\n✅ FIX: At minimum, change all colors and fonts to match your brand.\n\n❌ MISTAKE 8 — Designing for yourself instead of your audience\n✅ FIX: Ask "Does my target customer connect with this?" Not "Do I like it?"\n\n🎓 We see and fix these every week at Graphika Hub.\n\n📲 wa.me/254718722952`;
+  }
+
+  // ── DESIGN FOR RESTAURANTS / FOOD ──
+  if (m.includes('restaurant') || m.includes('menu') || m.includes('food brand') || m.includes('cafe') || m.includes('hotel') || m.includes('bar ') || m.includes('eatery') || m.includes('food business')) {
+    return `Restaurant and food brand design is one of our favourite specialties! 🍽️🎨\n\nHere is everything we create for food businesses:\n\n📋 MENU DESIGN:\n— Single page, bi-fold, tri-fold menus\n— Digital menu boards for screens\n— QR code digital menus\n— Chalkboard-style menu art\n\n🎨 BRAND IDENTITY:\n— Logo and brand guidelines\n— Packaging and label design\n— Takeaway box and bag graphics\n— Uniform and apron design\n\n📱 DIGITAL:\n— Food photography graphics overlays\n— Social media content packs\n— Instagram Story food specials templates\n— Google My Business graphics\n\n🏪 PRINT:\n— Table tent cards\n— Window signage\n— Promotional flyers\n— Event catering brochures\n\n💡 FOOD DESIGN TIP:\nWarm colors (red, orange, yellow) stimulate appetite. Cool colors (blue) suppress it. This is not a coincidence — it is color psychology in action.\n\n🔥 We have branded several Nairobi food businesses and understand the local market deeply.\n\n📲 wa.me/254718722952`;
+  }
+
+  // ── REAL ESTATE / PROPERTY ──
+  if (m.includes('real estate') || m.includes('property') || m.includes('agent') || m.includes('house') || m.includes('apartment') || m.includes('developer') || m.includes('housing')) {
+    return `Real estate design is all about trust, aspiration, and premium perception! 🏠✨\n\nHere is what we create for property businesses:\n\n📋 MARKETING MATERIALS:\n— Property listing brochures\n— For-sale and for-rent signage\n— Site hoardings and billboard designs\n— Open house flyers\n— Floor plan illustrations\n\n🏢 BRAND IDENTITY:\n— Logo and brand guidelines\n— Corporate letterhead and stationery\n— Email signature templates\n— Presentation deck templates\n\n📱 DIGITAL:\n— Social media property showcase templates\n— Digital ad creatives (Facebook, Instagram, Google)\n— WhatsApp property listing graphics\n— Virtual tour landing page visuals\n\n💡 KEY INSIGHT:\nPremium properties require premium design. If your marketing looks cheap, buyers assume the property is cheap — even if it is not.\n\n🎯 We designed the entire brand for JO Properties (one of our 5-star clients) and helped them position in the premium market.\n\n📲 wa.me/254718722952`;
+  }
+
+  // ── DESIGN PRINCIPLES ──
+  if (m.includes('principle') || m.includes('fundamental') || m.includes('design theory') || m.includes('basic') || m.includes('foundation of design') || m.includes('core of design')) {
+    return `The 12 fundamental principles of design — the Graphika Hub masterclass! 📚🎓\n\n1️⃣ CONTRAST — difference that creates focus\n2️⃣ HIERARCHY — guiding the eye in order of importance\n3️⃣ ALIGNMENT — creating order and professionalism\n4️⃣ PROXIMITY — grouping related elements\n5️⃣ REPETITION — creating consistency and rhythm\n6️⃣ BALANCE — visual stability (symmetrical or asymmetrical)\n7️⃣ WHITE SPACE — breathing room that adds luxury\n8️⃣ MOVEMENT — directing eye flow across the canvas\n9️⃣ EMPHASIS — making the most important thing impossible to miss\n🔟 PROPORTION — correct sizing relationships between elements\n1️⃣1️⃣ UNITY — all elements feeling like they belong together\n1️⃣2️⃣ VARIETY — enough difference to keep the eye interested\n\n💡 Graphika Hub designs are built on every single one of these — simultaneously.\n\n🎓 "Knowing the rules deeply enough to break them intentionally is where art begins." — Vincent Agumba\n\n📲 wa.me/254718722952`;
+  }
+
+  // ── DESIGN FOR FASHION ──
+  if (m.includes('fashion') || m.includes('clothing') || m.includes('apparel') || m.includes('wear') || m.includes('streetwear') || m.includes('boutique') || m.includes('designer brand')) {
+    return `Fashion branding is where design meets culture — and we LIVE for it! 👗🔥\n\nHere is what we create for fashion brands:\n\n🏷 BRAND IDENTITY:\n— Logo (often minimalist for fashion)\n— Signature color palette\n— Brand tag and label design\n— Swing tag and care label layout\n\n📦 PACKAGING:\n— Shopping bag design\n— Box and tissue paper patterns\n— Sticker and seal designs\n— Gift wrapping concepts\n\n📱 DIGITAL:\n— Lookbook layouts (print and digital)\n— Instagram grid planning and templates\n— Fashion campaign visuals\n— Product photography graphic overlays\n— Size guide and catalogue design\n\n🏪 PRINT:\n— Rack cards and look cards\n— Store signage and window graphics\n— Trunk show and pop-up event materials\n\n💡 FASHION DESIGN INSIGHT:\n"In fashion, how you look IS the product. Your brand visuals must match the quality of your clothes — or customers assume the clothes are cheap too."\n\n📲 wa.me/254718722952`;
+  }
+
+  // ── DESIGN PSYCHOLOGY ──
+  if (m.includes('psychology') || m.includes('why do designs work') || m.includes('how does design affect') || m.includes('subconscious') || m.includes('emotion') || m.includes('design science')) {
+    return `Design psychology — the invisible engine behind every great brand! 🧠✨\n\n🔬 HOW DESIGN AFFECTS THE HUMAN BRAIN:\n\n👁 VISUAL PROCESSING — our brains process images 60,000x faster than text. Visuals bypass logic and speak directly to emotion.\n\n🌈 COLOR EMOTION MAPPING:\n— Red → urgency, appetite, passion\n— Blue → trust, calm, authority\n— Yellow → happiness, energy, caution\n— Green → safety, growth, health\n— Purple → wisdom, luxury, mystery\n— Black → power, elegance, exclusivity\n— White → purity, simplicity, openness\n\n🔤 TYPOGRAPHY PSYCHOLOGY:\n— Serif fonts feel traditional and authoritative\n— Sans-serif fonts feel modern and accessible\n— Script fonts feel personal and creative\n— Bold fonts feel confident and strong\n\n📐 SHAPE PSYCHOLOGY:\n— Circles → unity, harmony, protection\n— Triangles → direction, tension, energy\n— Squares → stability, trust, balance\n— Organic shapes → nature, creativity, comfort\n\n💡 Every design decision we make at Graphika Hub is a psychological decision in disguise.\n\n🎓 "Design is not decoration. It is communication at the speed of perception." — Vincent Agumba\n\n📲 wa.me/254718722952`;
+  }
+
+  // ── DEFAULT ──
+  return `Thanks for reaching out to Graphika Design AI! 🎨✨\n\nI am not quite sure I understood that — could you rephrase or tap one of the quick reply chips below? 😊\n\nHere is a quick summary of what I can help you with:\n\n🎨 Services · 💰 Pricing · ⏱ Turnaround · 📩 Get a Quote\n🖼 Portfolio · 🌐 Social Media · 📲 WhatsApp · ✍️ Design Brief\n💡 Design Tips · 🌈 Brand Colors · 🔥 Logo Process\n🏢 About Us · 🧠 Meet the CEO · ⭐ Testimonials\n\nOr just type anything design-related and I will do my best to help! 💪\n\n📲 wa.me/254718722952`;
+}
+
+// ── DESIGN CRAFTING AI ──
+function craftDesignPrompt(userMsg) {
+  // Parse what they want
+  const m = userMsg.toLowerCase();
+  let designType = 'brand visual';
+  let style = 'bold and modern';
+  if (m.includes('logo')) designType = 'logo concept';
+  else if (m.includes('poster')) designType = 'poster';
+  else if (m.includes('card')) designType = 'business card';
+  else if (m.includes('banner')) designType = 'banner';
+  else if (m.includes('social')) designType = 'social media post';
+  else if (m.includes('flyer')) designType = 'flyer';
+
+  return `🎨 GRAPHIKA DESIGN AI — LIVE DESIGN MODE ACTIVATED ✦\n\nI am now crafting a ${designType} concept for you!\n\nBefore I generate your full design brief and visual concept, answer these 3 quick questions:\n\n1️⃣ What is your BRAND NAME or project name?\n2️⃣ What is your PRIMARY COLOR preference? (or type "surprise me" 🎨)\n3️⃣ What is the CORE MESSAGE you want this design to communicate?\n\nOnce you reply, I will generate:\n✦ A complete visual concept description\n✦ Recommended color palette with HEX codes\n✦ Typography recommendation\n✦ Layout and composition direction\n✦ A production-ready design brief for our team\n✦ Direct link to start your project on WhatsApp\n\nType your 3 answers and watch the magic happen! ✨🔥`;
+}
+
+// Handle when user replies to design craft prompts
+function handleCraftReplies(msg) {
+  const m = msg.toLowerCase();
+  // If they're giving brand name, color, and message in one go
+  if (m.includes('surprise') || (msg.length > 20 && (m.includes('my brand') || m.includes('brand is') || m.includes('name is') || m.includes('company is')))) {
+    return generateDesignConcept(msg);
+  }
+  return null;
+}
+
+function generateDesignConcept(msg) {
+  const colors = ['#00C2CB & #0D0D0D', '#E3000F & #FFFFFF', '#7B2FBE & #F0EFEA', '#FFBA00 & #1A1A1A', '#25D366 & #FFFFFF', '#FF6B35 & #FFFFFF'];
+  const fonts = ['Bebas Neue + DM Sans', 'Playfair Display + Inter', 'Space Grotesk + Lato', 'Anton + Open Sans', 'Montserrat + Raleway'];
+  const styles = ['bold maximalist', 'refined minimalist', 'editorial', 'retro-modern', 'brutalist', 'organic premium'];
+  const layouts = ['full-bleed hero image with centered bold typography', 'split-panel with image left and copy right', 'grid-based multi-element layout', 'large single statement typography with accent elements', 'circular focal point with radiating design elements'];
+
+  const chosenColor = colors[Math.floor(Math.random() * colors.length)];
+  const chosenFont = fonts[Math.floor(Math.random() * fonts.length)];
+  const chosenStyle = styles[Math.floor(Math.random() * styles.length)];
+  const chosenLayout = layouts[Math.floor(Math.random() * layouts.length)];
+
+  return `🎨 YOUR GRAPHIKA DESIGN CONCEPT IS READY! ✦\n\n━━━━━━━━━━━━━━━━━━━━\n✦ CONCEPT BRIEF\n━━━━━━━━━━━━━━━━━━━━\n\n🎯 DESIGN STYLE: ${chosenStyle.toUpperCase()}\n\n🌈 COLOR PALETTE:\nPrimary: ${chosenColor.split(' & ')[0]}\nSecondary: ${chosenColor.split(' & ')[1]}\n\n🔤 TYPOGRAPHY:\n${chosenFont}\n\n📐 LAYOUT DIRECTION:\n${chosenLayout.charAt(0).toUpperCase() + chosenLayout.slice(1)}\n\n✦ VISUAL CONCEPT:\nA ${chosenStyle} composition built around a strong focal point. The primary color dominates with strategic use of the secondary as an accent. Typography hierarchy leads the eye from headline to subtext to CTA. Generous white space creates a premium, breathing feel that lets the core message land with maximum impact.\n\n✦ MOOD BOARD DIRECTION:\n— Clean lines with intentional imperfections\n— High contrast between text and background\n— Minimal decorative elements, maximum strategic impact\n— Photography style: bold, direct, unfiltered\n\n━━━━━━━━━━━━━━━━━━━━\n✦ SEND THIS TO OUR TEAM\n━━━━━━━━━━━━━━━━━━━━\n\nThis concept is ready for our designers to bring to life!\n\n📲 Send this brief directly to our team on WhatsApp and we will start immediately:\n👉 wa.me/254718722952?text=Hello%20Graphikahub%20I%20have%20a%20design%20concept%20brief\n\n⏱ First concept delivered within 24-48 hours.\n💰 Pricing from KSh 1,500 for a single design.\n\nGraphika Hub — Designs that Speaks Louder. 🔥`;
+}
+
+let previousWasDesignMode = false;
+
+function sendUserMsg() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text || isBotTyping) return;
+  input.value = '';
+
+  // Hide chips after first message
+  if (!chipsHidden) {
+    chipsHidden = true;
+    document.getElementById('quick-chips').style.display = 'none';
+  }
+
+  addUserMessage(text);
+  isBotTyping = true;
+  showTyping();
+
+  setTimeout(() => {
+    removeTyping();
+    isBotTyping = false;
+
+    // Check if this is a reply to design craft mode
+    let response = null;
+    if (previousWasDesignMode) {
+      response = handleCraftReplies(text);
+      previousWasDesignMode = false;
+    }
+
+    if (!response) {
+      response = getBotResponse(text);
+    }
+
+    // Check if we entered design mode
+    if (response && response.includes('LIVE DESIGN MODE ACTIVATED')) {
+      previousWasDesignMode = true;
+    }
+
+    addBotMessage(response);
+  }, 1400);
+}
+
+function sendChip(btn) {
+  const text = btn.textContent.replace(/[^\w\s]/gi, '').trim();
+  document.getElementById('chat-input').value = text;
+  sendUserMsg();
+}
+</script>
+</body>
+</html>
